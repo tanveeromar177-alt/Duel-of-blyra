@@ -667,7 +667,7 @@ Config = {
 	warningE01Enabled = true,
 	warningE01Scale = 1,
 	bgMode = "image",
-	_currentBackgroundAsset = "https://files.catbox.moe/kzqjaj.jpg",
+	_currentBackgroundAsset = "rbxassetid://83212839684412",
 	fontStyle = "ANX Original",
 	billboardScale = 0.75,
 	statsBarEnabled = false,
@@ -2726,11 +2726,10 @@ Config._applyHeadDisplayScale = function(arg)
 	return Config.billboardScale
 end
 local tbl28 = {
-	"https://files.catbox.moe/kzqjaj.jpg",
-	"https://files.catbox.moe/hv5iz9.jpeg",
-	"https://files.catbox.moe/cypyby.jpeg",
+	"rbxassetid://83212839684412",
+	"rbxassetid://76835310118322",
 }
-Config._currentBackgroundAsset = Config._currentBackgroundAsset or "https://files.catbox.moe/kzqjaj.jpg"
+Config._currentBackgroundAsset = Config._currentBackgroundAsset or "rbxassetid://83212839684412"
 local function fn30(arg)
 	for k, v20 in pairs(arg) do
 		arg[k] = Color3.fromRGB(bit32.rshift(v20, 16), bit32.band(bit32.rshift(v20, 8), 255), bit32.band(v20, 255))
@@ -2789,6 +2788,26 @@ Config._theme = {
 		ANX_HeadDisplay = true,
 	},
 }
+Config._theme.palettes[2] = fn30({
+	bg = 0x120A0F,
+	top = 0x1A0D14,
+	side = 0x150A10,
+	panel = 0x26131D,
+	hover = 0x3D1E2E,
+	border = 0xB04B7E,
+	accent = 0xEE69A5,
+	accent2 = 0xC84C86,
+	fill = 0xEE69A5,
+	fillIdle = 0x4A2838,
+	statsBg = 0x120A0F,
+	statsText = 0xFFE8F2,
+	statsMuted = 0xC79BB0,
+	statsAccent = 0xEE69A5,
+	brand = 0xF58AB8,
+	text = 0xFFEFF6,
+	muted = 0xC9A3B5,
+	contrast = 0x12080D,
+})
 Config._fontStyleOrder = {
 	"ANX Original",
 }
@@ -9761,7 +9780,7 @@ tbl31 = {
 			if UserInputService.TouchEnabled then
 				local currentCamera = workspace.CurrentCamera
 				local viewportSize = currentCamera and currentCamera.ViewportSize or (Vector2.new(800, 600))
-				n18 = (math.clamp(math.min((viewportSize.X - 16) / 960, (viewportSize.Y - 16) / 528), 0.5, 0.82))
+				n18 = (math.clamp(math.min((viewportSize.X - 16) / 420, (viewportSize.Y - 16) / 528), 0.5, 0.82))
 			end
 			Config.uiScale = math.clamp(math.floor((tonumber(arg) or Config.uiScale or 1) * 20 + 0.5) / 20, 0.5, n18)
 			if uiScale and uiScale.Parent then
@@ -9848,7 +9867,7 @@ tbl31 = {
 			track.BackgroundColor3 = enabled and TRACK_ON or TRACK_OFF
 			track.BorderSizePixel = 0
 			track.ZIndex = 4
-			mkCorner(track, 10)
+			local trackCorner = mkCorner(track, 10)
 			local trackStroke = mkStroke(track, Color3.fromRGB(140, 145, 155), 1)
 			trackStroke.Transparency = 0.35
 
@@ -9859,7 +9878,7 @@ tbl31 = {
 			knob.BackgroundColor3 = KNOB
 			knob.BorderSizePixel = 0
 			knob.ZIndex = 6
-			mkCorner(knob, 7)
+			local knobCorner = mkCorner(knob, 7)
 
 			local hit = Instance.new("TextButton", frame2)
 			hit.Size = UDim2.new(1, 0, 1, 0)
@@ -9918,15 +9937,54 @@ tbl31 = {
 					end
 				end)
 			end
+			local function paintSwitch(on, instant)
+				local pink = Config._theme and Config._theme.index == 2
+				local trackColor, knobColor, trackSize, trackPos, knobSize, knobPos
+				if pink then
+					trackSize = UDim2.new(0, 46, 0, 26)
+					trackPos = UDim2.new(1, -46, 0.5, -13)
+					knobSize = UDim2.new(0, 20, 0, 20)
+					knobPos = on and UDim2.new(1, -23, 0.5, -10) or UDim2.new(0, 3, 0.5, -10)
+					trackColor = on and glass.accent or glass.panelHover
+					knobColor = on and Color3.fromRGB(255, 255, 255) or glass.muted
+					trackCorner.CornerRadius = UDim.new(0, 9)
+					knobCorner.CornerRadius = UDim.new(0, 7)
+					trackStroke.Color = glass.border
+					trackStroke.Transparency = on and 1 or 0.25
+				else
+					trackSize = UDim2.new(0, 36, 0, 20)
+					trackPos = UDim2.new(1, -36, 0.5, -10)
+					knobSize = UDim2.new(0, 14, 0, 14)
+					knobPos = on and KNOB_ON_POS or KNOB_OFF_POS
+					trackColor = on and TRACK_ON or TRACK_OFF
+					knobColor = KNOB
+					trackCorner.CornerRadius = UDim.new(0, 10)
+					knobCorner.CornerRadius = UDim.new(0, 7)
+					trackStroke.Color = Color3.fromRGB(140, 145, 155)
+					trackStroke.Transparency = 0.35
+				end
+				box.Visible = not pink
+				track.Size = trackSize
+				track.Position = trackPos
+				knob.Size = knobSize
+				if instant then
+					track.BackgroundColor3 = trackColor
+					knob.BackgroundColor3 = knobColor
+					knob.Position = knobPos
+				else
+					TweenService:Create(track, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+						BackgroundColor3 = trackColor,
+					}):Play()
+					TweenService:Create(knob, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+						Position = knobPos,
+						BackgroundColor3 = knobColor,
+					}):Play()
+				end
+			end
 			local function fn72(enabled2)
 				setShine(enabled2)
 				statusLbl.Text = enabled2 and "ON" or "OFF"
-				TweenService:Create(track, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-					BackgroundColor3 = enabled2 and TRACK_ON or TRACK_OFF,
-				}):Play()
-				TweenService:Create(knob, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-					Position = enabled2 and KNOB_ON_POS or KNOB_OFF_POS,
-				}):Play()
+				paintSwitch(enabled2 and true or false, false)
 				TweenService:Create(box, TweenInfo.new(0.15), {
 					BackgroundColor3 = enabled2 and BOX_ON_BG or BOX_OFF_BG,
 				}):Play()
@@ -9934,6 +9992,11 @@ tbl31 = {
 					TextColor3 = enabled2 and BOX_ON_TXT or BOX_OFF_TXT,
 				}):Play()
 			end
+			Config._anxSwitches = Config._anxSwitches or setmetatable({}, { __mode = "k" })
+			Config._anxSwitches[frame2] = function()
+				paintSwitch(frame2:GetAttribute("state") == true, true)
+			end
+			paintSwitch(enabled and true or false, true)
 
 			hit.MouseButton1Click:Connect(function()
 				local flag6 = not frame2:GetAttribute("state")
@@ -9978,7 +10041,7 @@ tbl31 = {
 		if UserInputService.TouchEnabled then
 			character = workspace.CurrentCamera
 			local viewportSize = character and character.ViewportSize or (Vector2.new(800, 600))
-			local n18 = math.clamp(math.min((viewportSize.X - 16) / 960, (viewportSize.Y - 16) / 528), 0.5, 0.82)
+			local n18 = math.clamp(math.min((viewportSize.X - 16) / 420, (viewportSize.Y - 16) / 528), 0.5, 0.82)
 			if (tonumber(Config.uiScale) or 1) > n18 then
 				Config._applyMainUIScale(n18, false)
 			end
@@ -9997,8 +10060,8 @@ tbl31 = {
 		end
 		frame = Instance.new("Frame", screenGui)
 		frame.Name = "MainWrapper"
-		frame.Size = UDim2.new(0, 960, 0, 528)
-		frame.Position = fn3(tbl2.main, UDim2.new(0.5, -480, 0.5, -264), 960, 528)
+		frame.Size = UDim2.new(0, 420, 0, 528)
+		frame.Position = fn3(tbl2.main, UDim2.new(0.5, -210, 0.5, -264), 420, 528)
 		frame.BackgroundColor3 = glass.bg
 		frame.BackgroundTransparency = 0
 		frame.BorderSizePixel = 0
@@ -10020,6 +10083,9 @@ tbl31 = {
 					return
 				end
 				local function clamp()
+					if obj:GetAttribute("AnxGlass") then
+						return
+					end
 					local t = obj.BackgroundTransparency
 					if t > 0 and t < 0.98 then
 						obj.BackgroundTransparency = 0
@@ -10044,7 +10110,7 @@ tbl31 = {
 			imageLabel.ImageTransparency = 0.15
 			imageLabel.ScaleType = Enum.ScaleType.Crop
 			imageLabel.ZIndex = 0
-			imageLabel.Image = "https://files.catbox.moe/kzqjaj.jpg"
+			imageLabel.Image = "rbxassetid://83212839684412"
 			mkCorner(imageLabel, 16)
 			v20 = imageLabel
 			-- ensure main panel is translucent so the bg image is fully visible
@@ -10055,6 +10121,9 @@ tbl31 = {
 				local v42 = tbl28[arg]
 				if not v42 then
 					return nil
+				end
+				if tostring(v42):find("^rbxassetid://") then
+					return v42
 				end
 				-- Prefer direct URL if executor supports it; also cache via getcustomasset
 				local str3 = "anx/main/anx_main_" .. (tostring(v42):match("/([^/%?]+)$") or ("background_" .. tostring(arg) .. ".png"))
@@ -10081,6 +10150,14 @@ tbl31 = {
 				end
 				if Config._themeUIReady and Config._theme.apply then
 					pcall(Config._theme.apply, arg)
+					if Config._anxRestyle then
+						task.defer(Config._anxRestyle)
+						task.delay(0.45, function()
+							if Config._anxRestyle then
+								Config._anxRestyle()
+							end
+						end)
+					end
 				end
 				for i, v42 in ipairs(tbl29) do
 					if v42 and v42.Parent then
@@ -10131,22 +10208,27 @@ tbl31 = {
 				end)
 				fn34()
 			end
+			function Config._getMainBackgroundIndex()
+				return n13
+			end
 			function Config._getCachedMainBackground(arg)
 				return fn72(arg, false)
 			end
 			task.defer(function()
 				Config.bgMode = "image"
-				n13 = 1
+				if type(n13) ~= "number" or n13 < 1 or n13 > #tbl28 then
+					n13 = 1
+				end
 				if Config._selectMainBackground then
-					pcall(Config._selectMainBackground, 1, nil, true)
+					pcall(Config._selectMainBackground, n13, nil, true)
 				end
 				-- hard-set so UI always shows the requested image even before download finishes
 				if imageLabel and imageLabel.Parent then
-					imageLabel.Image = "https://files.catbox.moe/kzqjaj.jpg"
+					imageLabel.Image = tbl28[n13] or "rbxassetid://83212839684412"
 					imageLabel.ImageTransparency = 0.12
 					imageLabel.Visible = true
 				end
-				Config._currentBackgroundAsset = "https://files.catbox.moe/kzqjaj.jpg"
+				Config._currentBackgroundAsset = tbl28[n13] or "rbxassetid://83212839684412"
 			end)
 		end
 		character = Instance.new("UIScale", frame)
@@ -10290,7 +10372,7 @@ tbl31 = {
 		-- Search bar (left of top bar, high contrast)
 		local searchHolder = Instance.new("Frame", uiGradient)
 		searchHolder.Name = "ANX_SearchBar"
-		searchHolder.Size = UDim2.new(0, 150, 0, 30)
+		searchHolder.Size = UDim2.new(0, 118, 0, 30)
 		searchHolder.Position = UDim2.new(0, 12, 0.5, -15)
 		searchHolder.BackgroundColor3 = Color3.fromRGB(28, 28, 34)
 		searchHolder.BackgroundTransparency = 0
@@ -10403,6 +10485,29 @@ tbl31 = {
 		end)
 		textButton2.MouseLeave:Connect(function()
 			textButton2.TextColor3 = glass.muted
+		end)
+		-- header profile picture (left of the minimize button)
+		pcall(function()
+			local headAvatar = Instance.new("ImageLabel")
+			headAvatar.Name = "HeaderAvatar"
+			headAvatar.Size = UDim2.fromOffset(32, 32)
+			headAvatar.Position = UDim2.new(1, -74, 0.5, -16)
+			headAvatar.BackgroundColor3 = glass.panel
+			headAvatar.BackgroundTransparency = 0
+			headAvatar.BorderSizePixel = 0
+			headAvatar.ZIndex = 12
+			mkCorner(headAvatar, 16)
+			mkStroke(headAvatar, glass.accent2, 1.4)
+			headAvatar:SetAttribute("AnxNoTheme", true)
+			headAvatar.Parent = uiGradient
+			task.spawn(function()
+				local ok, img = pcall(function()
+					return Players:GetUserThumbnailAsync(localPlayer.UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size100x100)
+				end)
+				if ok and img and headAvatar.Parent then
+					headAvatar.Image = img
+				end
+			end)
 		end)
 		local frame4 = Instance.new("Frame", screenGui)
 		frame4.Name = "MinimizedFrame"
@@ -10664,8 +10769,8 @@ tbl31 = {
 				if Config._closeSkinGallery then
 					pcall(Config._closeSkinGallery)
 				end
-				if not fn73(frame.Position, 960, 528) then
-					frame.Position = UDim2.new(0.5, -480, 0.5, -264)
+				if not fn73(frame.Position, 420, 528) then
+					frame.Position = UDim2.new(0.5, -210, 0.5, -264)
 				end
 				frame.Visible = true
 				if modernOpenScale then
@@ -10736,8 +10841,8 @@ tbl31 = {
 							frame4.Visible = true
 						end
 					elseif not frame.Visible and not (blyraButtonManager and blyraButtonManager.Visible) then
-						if not fn73(frame.Position, 960, 528) then
-							frame.Position = UDim2.new(0.5, -480, 0.5, -264)
+						if not fn73(frame.Position, 420, 528) then
+							frame.Position = UDim2.new(0.5, -210, 0.5, -264)
 						end
 						local modernOpenScale = frame:FindFirstChild("ModernOpenScale")
 						if modernOpenScale then
@@ -10785,9 +10890,9 @@ tbl31 = {
 			{ Main = "MAIN", Other = "COMBAT", Visuals = "VISUALS", Config = "CONFIG", Keys = "KEYS" },
 			{}
 		frame3, frame2 = 1 / #tbl45, Instance.new("Frame", character)
-		frame2.Name = "BottomNavigation"
-		frame2.Size = UDim2.new(0, 56, 1, -76)
-		frame2.Position = UDim2.new(1, -88, 0, 10) -- 32px side margin for the curve
+		frame2.Name = "SideNavigation"
+		frame2.Size = UDim2.new(0, 88, 1, -20)
+		frame2.Position = UDim2.new(0, 10, 0, 10)
 		frame2.BackgroundColor3 = glass.side
 		frame2.BackgroundTransparency = 0.2
 		frame2.BorderSizePixel = 0
@@ -10825,8 +10930,8 @@ tbl31 = {
 			ColorSequenceKeypoint.new(1, glass.accent),
 		})
 		local tbl48, str3, frame5 = {}, "Main", Instance.new("Frame", character)
-		frame5.Size = UDim2.new(1, -130, 1, -76)
-		frame5.Position = UDim2.new(0, 32, 0, 10)
+		frame5.Size = UDim2.new(1, -116, 1, -20)
+		frame5.Position = UDim2.new(0, 106, 0, 10)
 		frame5.BackgroundColor3 = glass.bg
 		frame5.BackgroundTransparency = 0.34
 		frame5.BorderSizePixel = 0
@@ -10842,6 +10947,12 @@ tbl31 = {
 		})
 		character.Transparency = NumberSequence.new(0)
 		mkStroke(frame5, glass.border, 0.8).Transparency = 0.38
+		Config._tabActiveColor = function()
+			if Config._theme and Config._theme.index == 2 then
+				return glass.accent
+			end
+			return Color3.fromRGB(45, 45, 52)
+		end
 		for i, v43 in ipairs(tbl45) do
 			textButton = Instance.new("TextButton", frame2)
 			textButton.Name = "Tab_" .. v43
@@ -10903,10 +11014,10 @@ tbl31 = {
 						lbl.TextTransparency = 0
 					end
 					v44.btn.TextColor3 = flag9 and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(160, 160, 170)
-					v44.activeBg.BackgroundColor3 = Color3.fromRGB(45, 45, 52)
+					v44.activeBg.BackgroundColor3 = Config._tabActiveColor()
 					v44.activeBg.BackgroundTransparency = flag9 and 0 or 1
 					v44.indicator.BackgroundColor3 = flag9 and glass.accent2 or glass.border
-					v44.indicator.BackgroundTransparency = 1; v44.indicator.Visible = false
+					v44.indicator.BackgroundTransparency = flag9 and 0 or 1; v44.indicator.Visible = flag9 and true or false
 				end
 				for k, v44 in pairs(tbl47) do
 					v44.Visible = k == v43
@@ -10924,10 +11035,10 @@ tbl31 = {
 				v43.label.TextTransparency = 0
 			end
 			v43.btn.TextColor3 = character and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(160, 160, 170)
-			v43.activeBg.BackgroundColor3 = Color3.fromRGB(45, 45, 52)
+			v43.activeBg.BackgroundColor3 = Config._tabActiveColor()
 			v43.activeBg.BackgroundTransparency = character and 0 or 1
 			v43.indicator.BackgroundColor3 = character and glass.accent2 or glass.border
-			v43.indicator.BackgroundTransparency = 1; v43.indicator.Visible = false
+			v43.indicator.BackgroundTransparency = character and 0 or 1; v43.indicator.Visible = character and true or false
 		end
 		Config._searchPages = tbl47
 		Config._searchTabSwitch = function(tabName)
@@ -10946,128 +11057,56 @@ tbl31 = {
 					v44.label.TextTransparency = 0
 				end
 				v44.btn.TextColor3 = flag9 and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(160, 160, 170)
-				v44.activeBg.BackgroundColor3 = Color3.fromRGB(45, 45, 52)
+				v44.activeBg.BackgroundColor3 = Config._tabActiveColor()
 				v44.activeBg.BackgroundTransparency = flag9 and 0 or 1
 				v44.indicator.BackgroundColor3 = flag9 and glass.accent2 or glass.border
-				v44.indicator.BackgroundTransparency = 1; v44.indicator.Visible = false
+				v44.indicator.BackgroundTransparency = flag9 and 0 or 1; v44.indicator.Visible = flag9 and true or false
 			end
 			for k, v44 in pairs(tbl47) do
 				v44.Visible = k == tabName
 			end
 		end
-		-- RIGHT-SIDE TAB PAGER: "<  NAME  >" (vertical strip, same tab switching logic as before)
+		-- LEFT SIDEBAR (website style): every tab is a button in a vertical list, profile at the bottom
 		pcall(function()
 			local first = tbl48[tbl45[1]]
 			local nav = first and first.btn and first.btn.Parent
 			if not nav then return end
-			for _, pack in pairs(tbl48) do
-				pack.btn.Visible = false
-			end
-			local arrowColor = glass.accent2
-			local function makeArrow(name, glyph, anchorY, posY)
-				local b = Instance.new("TextButton")
-				b.Name = name
-				b.Size = UDim2.new(1, 0, 0, 44)
-				b.AnchorPoint = Vector2.new(0, anchorY)
-				b.Position = posY
-				b.BackgroundTransparency = 1
-				b.Text = ""
-				b.AutoButtonColor = false
-				b.BorderSizePixel = 0
-				b.ZIndex = 12
-				b:SetAttribute("AnxNoTheme", true)
-				b.Parent = nav
-				local l = Instance.new("TextLabel")
-				l.Size = UDim2.new(1, 0, 1, 0)
-				l.BackgroundTransparency = 1
-				l.Text = glyph
-				l.Font = Enum.Font.GothamBold
-				l.TextSize = 26
-				l.TextColor3 = arrowColor
-				l.Rotation = 90
-				l.ZIndex = 13
-				l:SetAttribute("AnxNoTheme", true)
-				l.Parent = b
-				return b
-			end
-			local prevBtn = makeArrow("PrevTab", "<", 0, UDim2.new(0, 0, 0, 4))
-			local nextBtn = makeArrow("NextTab", ">", 1, UDim2.new(0, 0, 1, -4))
-			local holder = Instance.new("Frame")
-			holder.Name = "TabNameHolder"
-			holder.Size = UDim2.new(1, 0, 1, -96)
-			holder.Position = UDim2.new(0, 0, 0, 48)
-			holder.BackgroundTransparency = 1
-			holder.BorderSizePixel = 0
-			holder.ZIndex = 12
-			holder.Parent = nav
-			local nameLbl = Instance.new("TextLabel")
-			nameLbl.Name = "CurrentTabName"
-			nameLbl.AnchorPoint = Vector2.new(0.5, 0.5)
-			nameLbl.Position = UDim2.new(0.5, 0, 0.5, 0)
-			nameLbl.Size = UDim2.new(0, 220, 0, 30)
-			nameLbl.Rotation = -90
-			nameLbl.BackgroundTransparency = 1
-			nameLbl.Font = Enum.Font.GothamBold
-			nameLbl.TextSize = 17
-			nameLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
-			nameLbl.TextXAlignment = Enum.TextXAlignment.Center
-			nameLbl.ZIndex = 13
-			nameLbl:SetAttribute("AnxNoTheme", true)
-			nameLbl.Parent = holder
-			local order = {}
-			for i, v in ipairs(tbl45) do
-				order[i] = v
-			end
-			local titles = {}
-			for k, v in pairs(tbl46) do
-				titles[k] = v
-			end
-			local currentTab = str3
-			local function refreshName()
-				nameLbl.Text = titles[currentTab] or tostring(currentTab)
-			end
-			local origSwitch = Config._searchTabSwitch
-			Config._searchTabSwitch = function(tabName)
-				origSwitch(tabName)
-				if tabName and table.find(order, tabName) then
-					currentTab = tabName
+			for i, tabName in ipairs(tbl45) do
+				local pack = tbl48[tabName]
+				if pack then
+					pack.btn.Size = UDim2.new(1, -16, 0, 36)
+					pack.btn.Position = UDim2.new(0, 8, 0, 10 + (i - 1) * 42)
+					pack.btn.Visible = true
+					pack.label.TextSize = 12
+					pack.indicator.Size = UDim2.new(0, 3, 0.56, 0)
+					pack.indicator.AnchorPoint = Vector2.new(0, 0.5)
+					pack.indicator.Position = UDim2.new(0, 4, 0.5, 0)
+					pack.indicator.BackgroundColor3 = glass.accent2
+					pack.indicator.Visible = tabName == str3
+					pack.indicator.BackgroundTransparency = tabName == str3 and 0 or 1
 				end
-				refreshName()
 			end
-			local function step(dir)
-				local idx = table.find(order, currentTab) or 1
-				idx = ((idx - 1 + dir) % #order) + 1
-				Config._searchTabSwitch(order[idx])
-			end
-			prevBtn.MouseButton1Click:Connect(function() step(-1) end)
-			nextBtn.MouseButton1Click:Connect(function() step(1) end)
-			refreshName()
-		end)
-		-- PLAYER FOOTER: avatar + username + "made by pulse", full width at the bottom of the GUI
-		pcall(function()
-			local first = tbl48[tbl45[1]]
-			local area = first and first.btn and first.btn.Parent and first.btn.Parent.Parent
-			if not area then return end
+			-- PLAYER PROFILE at the bottom of the sidebar
 			local footer = Instance.new("Frame")
 			footer.Name = "PlayerFooter"
-			footer.Size = UDim2.new(1, -20, 0, 46)
-			footer.Position = UDim2.new(0, 10, 1, -56)
-			footer.BackgroundColor3 = glass.side
-			footer.BackgroundTransparency = 0
+			footer.Size = UDim2.new(1, -16, 0, 104)
+			footer.AnchorPoint = Vector2.new(0, 1)
+			footer.Position = UDim2.new(0, 8, 1, -8)
+			footer.BackgroundTransparency = 1
 			footer.BorderSizePixel = 0
 			footer.ZIndex = 14
-			mkCorner(footer, 13)
-			mkStroke(footer, glass.border, 0.8)
-			footer.Parent = area
+			footer.Parent = nav
 			local avatar = Instance.new("ImageLabel")
 			avatar.Name = "PlayerAvatar"
-			avatar.Size = UDim2.new(0, 34, 0, 34)
-			avatar.Position = UDim2.new(0, 10, 0.5, -17)
+			avatar.Size = UDim2.fromOffset(56, 56)
+			avatar.AnchorPoint = Vector2.new(0.5, 0)
+			avatar.Position = UDim2.new(0.5, 0, 0, 0)
 			avatar.BackgroundColor3 = glass.panel
 			avatar.BackgroundTransparency = 0
 			avatar.BorderSizePixel = 0
 			avatar.ZIndex = 15
-			mkCorner(avatar, 17)
+			mkCorner(avatar, 28)
+			mkStroke(avatar, glass.accent2, 1.6)
 			avatar:SetAttribute("AnxNoTheme", true)
 			avatar.Parent = footer
 			task.spawn(function()
@@ -11084,151 +11123,31 @@ tbl31 = {
 			end)
 			local nameLbl = Instance.new("TextLabel")
 			nameLbl.Name = "PlayerName"
-			nameLbl.Size = UDim2.new(1, -200, 0, 18)
-			nameLbl.Position = UDim2.new(0, 54, 0, 6)
+			nameLbl.Size = UDim2.new(1, 0, 0, 16)
+			nameLbl.Position = UDim2.new(0, 0, 0, 62)
 			nameLbl.BackgroundTransparency = 1
 			nameLbl.Text = localPlayer.Name
 			nameLbl.Font = Enum.Font.GothamBold
-			nameLbl.TextSize = 14
+			nameLbl.TextSize = 12
 			nameLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
-			nameLbl.TextXAlignment = Enum.TextXAlignment.Left
+			nameLbl.TextXAlignment = Enum.TextXAlignment.Center
 			nameLbl.TextTruncate = Enum.TextTruncate.AtEnd
 			nameLbl.ZIndex = 15
 			nameLbl:SetAttribute("AnxNoTheme", true)
 			nameLbl.Parent = footer
 			local creditLbl = Instance.new("TextLabel")
 			creditLbl.Name = "MadeBy"
-			creditLbl.Size = UDim2.new(1, -200, 0, 14)
-			creditLbl.Position = UDim2.new(0, 54, 0, 25)
+			creditLbl.Size = UDim2.new(1, 0, 0, 12)
+			creditLbl.Position = UDim2.new(0, 0, 0, 80)
 			creditLbl.BackgroundTransparency = 1
 			creditLbl.Text = "made by pulse"
 			creditLbl.Font = Enum.Font.GothamMedium
-			creditLbl.TextSize = 10
+			creditLbl.TextSize = 9
 			creditLbl.TextColor3 = Color3.fromRGB(160, 160, 170)
-			creditLbl.TextXAlignment = Enum.TextXAlignment.Left
+			creditLbl.TextXAlignment = Enum.TextXAlignment.Center
 			creditLbl.ZIndex = 15
 			creditLbl:SetAttribute("AnxNoTheme", true)
 			creditLbl.Parent = footer
-
-			-- DISCORD BLOCK: framed icon + Copy button + hint text
-			local DISCORD_LINK = "discord.gg/anxhub"
-			local block = Instance.new("Frame")
-			block.Name = "DiscordCopyBlock"
-			block.Size = UDim2.new(0, 160, 1, 0)
-			block.Position = UDim2.new(1, -170, 0, 0)
-			block.BackgroundTransparency = 1
-			block.BorderSizePixel = 0
-			block.ZIndex = 15
-			block.Parent = footer
-			local copyBtn = Instance.new("TextButton")
-			copyBtn.Name = "CopyDiscord"
-			copyBtn.Size = UDim2.new(0, 76, 0, 20)
-			copyBtn.AnchorPoint = Vector2.new(0.5, 0)
-			copyBtn.Position = UDim2.new(0.5, 0, 0, 5)
-			copyBtn.BackgroundColor3 = glass.panelHover
-			copyBtn.BackgroundTransparency = 0
-			copyBtn.BorderSizePixel = 0
-			copyBtn.AutoButtonColor = false
-			copyBtn.Text = "Copy"
-			copyBtn.Font = Enum.Font.GothamBold
-			copyBtn.TextSize = 11
-			copyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-			copyBtn.ZIndex = 16
-			copyBtn:SetAttribute("AnxNoTheme", true)
-			mkCorner(copyBtn, 8)
-			mkStroke(copyBtn, glass.border, 0.8)
-			copyBtn.Parent = block
-			local hint = Instance.new("TextLabel")
-			hint.Name = "CopyHint"
-			hint.Size = UDim2.new(1, 0, 0, 12)
-			hint.Position = UDim2.new(0, 0, 0, 28)
-			hint.BackgroundTransparency = 1
-			hint.Text = "tap on copy to get server link"
-			hint.Font = Enum.Font.GothamMedium
-			hint.TextSize = 9
-			hint.TextColor3 = Color3.fromRGB(160, 160, 170)
-			hint.TextXAlignment = Enum.TextXAlignment.Center
-			hint.ZIndex = 16
-			hint:SetAttribute("AnxNoTheme", true)
-			hint.Parent = block
-			local copyToken = 0
-			copyBtn.MouseButton1Click:Connect(function()
-				local clip = setclipboard or toclipboard
-				local ok = clip and pcall(clip, DISCORD_LINK)
-				copyBtn.Text = ok and "Copied!" or "No clipboard"
-				copyToken += 1
-				local mine = copyToken
-				task.delay(1.5, function()
-					if copyToken == mine and copyBtn.Parent then
-						copyBtn.Text = "Copy"
-					end
-				end)
-			end)
-		end)
-		-- CURVED MONITOR LOOK: left/right edges bend inward toward the vertical middle (visual only, no layout change)
-		pcall(function()
-			local clipW = frame and frame:FindFirstChild("ClipWrapper")
-			if not clipW then return end
-			local W_H = 528      -- window height (window is 960x528)
-			local CURVE_DEPTH = 28 -- max inward bend in px at mid-height; keep <= 30 (content side margin is 32 px). Bigger = more curve
-			local STEP, EDGE_W = 5, 2
-			local BEZEL = Color3.fromRGB(4, 4, 6)
-			local EDGE = Color3.fromRGB(150, 155, 166)
-			local overlay = Instance.new("Frame")
-			overlay.Name = "CurvedScreenOverlay"
-			overlay.Size = UDim2.new(1, 0, 1, 0)
-			overlay.BackgroundTransparency = 1
-			overlay.BorderSizePixel = 0
-			overlay.Active = false
-			overlay.ZIndex = 60
-			overlay:SetAttribute("AnxNoTheme", true)
-			overlay.Parent = clipW
-			local function strip(fromEdge, y, w, h, color, onRight)
-				local f = Instance.new("Frame")
-				f.BackgroundColor3 = color
-				f.BackgroundTransparency = 0
-				f.BorderSizePixel = 0
-				f.Active = false
-				f.Size = UDim2.fromOffset(w, h)
-				f.Position = onRight and UDim2.new(1, -(fromEdge + w), 0, y) or UDim2.fromOffset(fromEdge, y)
-				f.ZIndex = 61
-				f:SetAttribute("AnxNoTheme", true)
-				f.Parent = overlay
-			end
-			for y = 0, W_H - 1, STEP do
-				local u = ((y + STEP / 2) / W_H) * 2 - 1
-				local dent = math.floor(CURVE_DEPTH * (1 - u * u) + 0.5)
-				if dent >= 1 then
-					local bezel = math.max(dent - EDGE_W, 0)
-					local rowH = STEP + 1
-					for _, onRight in ipairs({ false, true }) do
-						if bezel > 0 then
-							strip(0, y, bezel, rowH, BEZEL, onRight)
-						end
-						strip(bezel, y, dent - bezel, rowH, EDGE, onRight)
-					end
-				end
-			end
-			for _, onRight in ipairs({ false, true }) do
-				local sheen = Instance.new("Frame")
-				sheen.Name = "CurvedScreenSheen"
-				sheen.Size = UDim2.new(0, 96, 1, 0)
-				sheen.Position = onRight and UDim2.new(1, -96, 0, 0) or UDim2.new(0, 0, 0, 0)
-				sheen.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-				sheen.BackgroundTransparency = 0
-				sheen.BorderSizePixel = 0
-				sheen.Active = false
-				sheen.ZIndex = 59
-				sheen:SetAttribute("AnxNoTheme", true)
-				local grad = Instance.new("UIGradient")
-				grad.Rotation = onRight and 180 or 0
-				grad.Transparency = NumberSequence.new({
-					NumberSequenceKeypoint.new(0, 0.84),
-					NumberSequenceKeypoint.new(1, 1),
-				})
-				grad.Parent = sheen
-				sheen.Parent = overlay
-			end
 		end)
 		-- ===== MAHORAGA ADAPTED (spinning wheel over the head) - ported from Haze Hub =====
 		pcall(function()
@@ -12181,7 +12100,7 @@ tbl31 = {
 				return
 			end
 			if result.main then
-				frame.Position = fn74(result.main, UDim2.new(0.5, -480, 0.5, -264), 960, 528)
+				frame.Position = fn74(result.main, UDim2.new(0.5, -210, 0.5, -264), 420, 528)
 			end
 			if result.minimized then
 				frame4.Position = fn4(result.minimized)
@@ -17078,104 +16997,6 @@ frame6.Visible = false
 					Config._antiLagApplying = false
 				end)
 			end
-			-- Open Anti Bat (big box)
-			do
-				local openBtn = Instance.new("TextButton", v43)
-				openBtn.Name = "OpenAntiBatBox"
-				openBtn.Size = UDim2.new(1, 0, 0, 56)
-				openBtn.BorderSizePixel = 0
-				openBtn.LayoutOrder = LO()
-				openBtn.BackgroundColor3 = glass.panel
-				openBtn.BackgroundTransparency = 0.15
-				openBtn.Text = ""
-				openBtn.AutoButtonColor = false
-				openBtn.ZIndex = 5
-				mkCorner(openBtn, 12)
-				mkAnimStroke(openBtn, 1.2)
-				local accent = Instance.new("Frame", openBtn)
-				accent.Size = UDim2.new(0, 4, 0, 28)
-				accent.Position = UDim2.new(0, 10, 0.5, -14)
-				accent.BackgroundColor3 = glass.accent
-				accent.BorderSizePixel = 0
-				accent.ZIndex = 6
-				mkCorner(accent, 2)
-				local title = Instance.new("TextLabel", openBtn)
-				title.Size = UDim2.new(1, -30, 0, 22)
-				title.Position = UDim2.fromOffset(22, 8)
-				title.BackgroundTransparency = 1
-				title.Text = "Open Anti Bat"
-				title.TextColor3 = glass.text
-				title.Font = Enum.Font.GothamBold
-				title.TextSize = 14
-				title.TextXAlignment = Enum.TextXAlignment.Left
-				title.ZIndex = 6
-				local sub = Instance.new("TextLabel", openBtn)
-				sub.Size = UDim2.new(1, -30, 0, 16)
-				sub.Position = UDim2.fromOffset(22, 30)
-				sub.BackgroundTransparency = 1
-				sub.Text = "Click to open / close Anti Bat panel"
-				sub.TextColor3 = glass.muted
-				sub.Font = Enum.Font.GothamMedium
-				sub.TextSize = 10
-				sub.TextXAlignment = Enum.TextXAlignment.Left
-				sub.ZIndex = 6
-				openBtn.MouseButton1Click:Connect(function()
-					if Config._toggleAntiBatMiniGui then
-						pcall(Config._toggleAntiBatMiniGui)
-					end
-				end)
-			end
-			makeGap(4)
-			-- Open Anti Packet (big box, directly below Open Anti Bat)
-			do
-				local openBtn = Instance.new("TextButton", v43)
-				openBtn.Name = "OpenAntiPacketBox"
-				openBtn.Size = UDim2.new(1, 0, 0, 76)
-				openBtn.BorderSizePixel = 0
-				openBtn.LayoutOrder = LO()
-				openBtn.BackgroundColor3 = glass.panel
-				openBtn.BackgroundTransparency = 0.15
-				openBtn.Text = ""
-				openBtn.AutoButtonColor = false
-				openBtn.ZIndex = 5
-				mkCorner(openBtn, 12)
-				mkAnimStroke(openBtn, 1.2)
-				local accent = Instance.new("Frame", openBtn)
-				accent.Size = UDim2.new(0, 4, 0, 28)
-				accent.Position = UDim2.new(0, 10, 0, 8)
-				accent.BackgroundColor3 = glass.accent
-				accent.BorderSizePixel = 0
-				accent.ZIndex = 6
-				mkCorner(accent, 2)
-				local title = Instance.new("TextLabel", openBtn)
-				title.Size = UDim2.new(1, -30, 0, 22)
-				title.Position = UDim2.fromOffset(22, 8)
-				title.BackgroundTransparency = 1
-				title.Text = "Open Anti Packet"
-				title.TextColor3 = glass.text
-				title.Font = Enum.Font.GothamBold
-				title.TextSize = 14
-				title.TextXAlignment = Enum.TextXAlignment.Left
-				title.ZIndex = 6
-				local sub = Instance.new("TextLabel", openBtn)
-				sub.Size = UDim2.new(1, -30, 0, 34)
-				sub.Position = UDim2.fromOffset(22, 32)
-				sub.BackgroundTransparency = 1
-				sub.Text = "this anti packet can't stop 100% most of the packet stop but some bypass packet can't stops"
-				sub.TextColor3 = glass.muted
-				sub.Font = Enum.Font.GothamMedium
-				sub.TextSize = 10
-				sub.TextWrapped = true
-				sub.TextXAlignment = Enum.TextXAlignment.Left
-				sub.TextYAlignment = Enum.TextYAlignment.Top
-				sub.ZIndex = 6
-				openBtn.MouseButton1Click:Connect(function()
-					if Config._toggleAntiPacketMiniGui then
-						pcall(Config._toggleAntiPacketMiniGui)
-					end
-				end)
-			end
-			makeGap(4)
 			-- Open Music Player (big box)
 			do
 				local openBtn = Instance.new("TextButton", v43)
@@ -17220,54 +17041,6 @@ frame6.Visible = false
 				openBtn.MouseButton1Click:Connect(function()
 					if Config._toggleMusicPlayer then
 						pcall(Config._toggleMusicPlayer)
-					end
-				end)
-			end
-			makeGap(4)
-			-- Open Bypass (big box)
-			do
-				local openBtn = Instance.new("TextButton", v43)
-				openBtn.Name = "OpenBypassBox"
-				openBtn.Size = UDim2.new(1, 0, 0, 56)
-				openBtn.BorderSizePixel = 0
-				openBtn.LayoutOrder = LO()
-				openBtn.BackgroundColor3 = glass.panel
-				openBtn.BackgroundTransparency = 0.15
-				openBtn.Text = ""
-				openBtn.AutoButtonColor = false
-				openBtn.ZIndex = 5
-				mkCorner(openBtn, 12)
-				mkAnimStroke(openBtn, 1.2)
-				local accent = Instance.new("Frame", openBtn)
-				accent.Size = UDim2.new(0, 4, 0, 28)
-				accent.Position = UDim2.new(0, 10, 0.5, -14)
-				accent.BackgroundColor3 = glass.accent
-				accent.BorderSizePixel = 0
-				accent.ZIndex = 6
-				mkCorner(accent, 2)
-				local title = Instance.new("TextLabel", openBtn)
-				title.Size = UDim2.new(1, -30, 0, 22)
-				title.Position = UDim2.fromOffset(22, 8)
-				title.BackgroundTransparency = 1
-				title.Text = "Open Bypass"
-				title.TextColor3 = glass.text
-				title.Font = Enum.Font.GothamBold
-				title.TextSize = 14
-				title.TextXAlignment = Enum.TextXAlignment.Left
-				title.ZIndex = 6
-				local sub = Instance.new("TextLabel", openBtn)
-				sub.Size = UDim2.new(1, -30, 0, 16)
-				sub.Position = UDim2.fromOffset(22, 30)
-				sub.BackgroundTransparency = 1
-				sub.Text = "Click to open / close Bypass panel"
-				sub.TextColor3 = glass.muted
-				sub.Font = Enum.Font.GothamMedium
-				sub.TextSize = 10
-				sub.TextXAlignment = Enum.TextXAlignment.Left
-				sub.ZIndex = 6
-				openBtn.MouseButton1Click:Connect(function()
-					if Config._toggleBypassMiniGui then
-						pcall(Config._toggleBypassMiniGui)
 					end
 				end)
 			end
@@ -24070,6 +23843,7 @@ Config._buildThemeColorSection = function()
 		end
 	end
 
+	do return end -- GUI Color section removed
 	makeGap(8)
 	makeSectionHeader("GUI Color")
 	makeGap(2)
@@ -24349,59 +24123,82 @@ buildPage("Config", function()
 			buildSettingsSection()
 			makeGap(8)
 			makeGap(2)
-			-- Velirox Gui (big box): click = rainbow GUI on / off
+			-- Background Images: Background 1 (default) / Background 2 (pink theme)
 			do
-				local openBtn = Instance.new("TextButton", v43)
-				openBtn.Name = "VeliroxGuiBox"
-				openBtn.Size = UDim2.new(1, 0, 0, 56)
-				openBtn.BorderSizePixel = 0
-				openBtn.LayoutOrder = LO()
-				openBtn.BackgroundColor3 = glass.panel
-				openBtn.BackgroundTransparency = 0.15
-				openBtn.Text = ""
-				openBtn.AutoButtonColor = false
-				openBtn.ZIndex = 5
-				mkCorner(openBtn, 12)
-				mkAnimStroke(openBtn, 1.2)
-				local accent = Instance.new("Frame", openBtn)
+				local box = Instance.new("Frame", v43)
+				box.Name = "BackgroundImagesBox"
+				box.Size = UDim2.new(1, 0, 0, 82)
+				box.BorderSizePixel = 0
+				box.LayoutOrder = LO()
+				box.BackgroundColor3 = glass.panel
+				box.BackgroundTransparency = 0.4
+				box.ZIndex = 5
+				mkCorner(box, 12)
+				mkAnimStroke(box, 1.2)
+				local accent = Instance.new("Frame", box)
 				accent.Size = UDim2.new(0, 4, 0, 28)
-				accent.Position = UDim2.new(0, 10, 0.5, -14)
+				accent.Position = UDim2.new(0, 10, 0, 8)
 				accent.BackgroundColor3 = glass.accent
 				accent.BorderSizePixel = 0
 				accent.ZIndex = 6
 				mkCorner(accent, 2)
-				local title = Instance.new("TextLabel", openBtn)
+				local title = Instance.new("TextLabel", box)
 				title.Size = UDim2.new(1, -30, 0, 22)
-				title.Position = UDim2.fromOffset(22, 8)
+				title.Position = UDim2.fromOffset(22, 6)
 				title.BackgroundTransparency = 1
-				title.Text = "Velirox Gui"
+				title.Text = "Background Images"
 				title.TextColor3 = glass.text
 				title.Font = Enum.Font.GothamBold
 				title.TextSize = 14
 				title.TextXAlignment = Enum.TextXAlignment.Left
 				title.ZIndex = 6
-				local sub = Instance.new("TextLabel", openBtn)
-				sub.Size = UDim2.new(1, -30, 0, 16)
-				sub.Position = UDim2.fromOffset(22, 30)
+				local sub = Instance.new("TextLabel", box)
+				sub.Size = UDim2.new(1, -30, 0, 14)
+				sub.Position = UDim2.fromOffset(22, 28)
 				sub.BackgroundTransparency = 1
+				sub.Text = "Background 2 also switches the GUI to the pink style"
 				sub.TextColor3 = glass.muted
 				sub.Font = Enum.Font.GothamMedium
 				sub.TextSize = 10
 				sub.TextXAlignment = Enum.TextXAlignment.Left
 				sub.ZIndex = 6
-				local function paintVelirox(on)
-					sub.Text = on and "Rainbow GUI: ON - click to turn off" or "Rainbow GUI: OFF - click to turn on"
+				local btns = {}
+				for i = 1, 2 do
+					local b = Instance.new("TextButton", box)
+					b.Name = "BackgroundChoice" .. i
+					b.Size = UDim2.new(0.5, -17, 0, 28)
+					b.Position = i == 1 and UDim2.new(0, 12, 0, 46) or UDim2.new(0.5, 5, 0, 46)
+					b.BorderSizePixel = 0
+					b.AutoButtonColor = false
+					b.Text = "Background " .. i
+					b.Font = Enum.Font.GothamBold
+					b.TextSize = 11
+					b.ZIndex = 7
+					b:SetAttribute("AnxNoTheme", true)
+					mkCorner(b, 8)
+					btns[i] = b
 				end
-				paintVelirox(Config.veliroxGuiEnabled == true)
-				Config._veliroxSetVisual = paintVelirox
-				openBtn.MouseButton1Click:Connect(function()
-					if Config._toggleVeliroxGui then
-						pcall(Config._toggleVeliroxGui)
-						if Config._velirox and fn34 then
-							pcall(fn34)
-						end
+				local function paintBtns()
+					local cur = Config._getMainBackgroundIndex and Config._getMainBackgroundIndex() or 1
+					local pink = Config._theme and Config._theme.index == 2
+					for i, b in ipairs(btns) do
+						local on = i == cur
+						b.BackgroundColor3 = on and glass.accent or glass.panelHover
+						b.BackgroundTransparency = on and 0 or 0.35
+						b.TextColor3 = on and (pink and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(14, 14, 16)) or glass.muted
 					end
-				end)
+				end
+				Config._paintBgButtons = paintBtns
+				for i, b in ipairs(btns) do
+					b.MouseButton1Click:Connect(function()
+						if Config._selectMainBackground then
+							pcall(Config._selectMainBackground, i)
+						end
+						paintBtns()
+						task.delay(0.4, paintBtns)
+					end)
+				end
+				paintBtns()
 			end
 			makeGap(1)
 			makeGap(2)
@@ -24459,6 +24256,207 @@ buildPage("Config", function()
 				end
 			end
 		end)()
+		-- ===== ANX LOOK: translucent rows + pink "Background 2" style (headers, toggles, tabs) =====
+		do
+			local GLASS = { frame = 0.55, side = 0.6, top = 0.45, row = 0.72, group = 0.86 }
+			local SKIP = {
+				SectionHeader = true,
+				ToggleTrack = true,
+				ModernToggleKnob = true,
+				ToggleStatusBox = true,
+				ModernToggle = true,
+				SubcategoryToggle = true,
+				ActiveBg = true,
+				SelectedBackground = true,
+			}
+			local origHeader = setmetatable({}, { __mode = "k" })
+			local function isPink()
+				return Config._theme ~= nil and Config._theme.index == 2
+			end
+			local function glassify(obj, t)
+				if obj and obj.Parent then
+					obj:SetAttribute("AnxGlass", true)
+					obj.BackgroundTransparency = t
+				end
+			end
+			local function panelLike(d)
+				if not d:IsA("Frame") or SKIP[d.Name] or d.Name:sub(1, 7) == "AnxDeco" then
+					return false
+				end
+				if d:GetAttribute("PanelBgTransparency") ~= nil then
+					return true
+				end
+				if not d:FindFirstChildOfClass("UICorner") then
+					return false
+				end
+				if d.BackgroundTransparency >= 0.98 and not d:GetAttribute("AnxGlass") then
+					return false
+				end
+				if d.AutomaticSize == Enum.AutomaticSize.None and d.Size.Y.Scale == 0 and d.Size.Y.Offset < 30 then
+					return false
+				end
+				return true
+			end
+			local function isGroup(d)
+				if d:GetAttribute("PanelBgTransparency") ~= nil then
+					return true
+				end
+				for _, c in ipairs(d:GetChildren()) do
+					if c:IsA("Frame") and panelLike(c) then
+						return true
+					end
+				end
+				return false
+			end
+			local function restyleHeader(h, pink)
+				local label = h:FindFirstChildOfClass("TextLabel")
+				local toggle = h:FindFirstChild("SubcategoryToggle")
+				local stroke = h:FindFirstChildOfClass("UIStroke")
+				local info = origHeader[h]
+				if not info and label then
+					info = { text = label.Text, pos = label.Position, size = label.Size }
+					origHeader[h] = info
+				end
+				if not info then
+					return
+				end
+				local dia = h:FindFirstChild("AnxDecoDiamond")
+				local line = h:FindFirstChild("AnxDecoLine")
+				if not dia then
+					dia = Instance.new("Frame")
+					dia.Name = "AnxDecoDiamond"
+					dia.Size = UDim2.fromOffset(7, 7)
+					dia.Rotation = 45
+					dia.BorderSizePixel = 0
+					dia.ZIndex = 8
+					dia:SetAttribute("AnxNoTheme", true)
+					dia.Parent = h
+					line = Instance.new("Frame")
+					line.Name = "AnxDecoLine"
+					line.Size = UDim2.new(1, -16, 0, 1)
+					line.Position = UDim2.new(0, 8, 1, -1)
+					line.BorderSizePixel = 0
+					line.ZIndex = 8
+					line:SetAttribute("AnxNoTheme", true)
+					line.Parent = h
+				end
+				if toggle and not toggle:GetAttribute("AnxHold") then
+					toggle:SetAttribute("AnxHold", true)
+					toggle:GetPropertyChangedSignal("BackgroundTransparency"):Connect(function()
+						if isPink() and toggle.BackgroundTransparency < 1 then
+							toggle.BackgroundTransparency = 1
+						end
+					end)
+				end
+				local toggleStroke = toggle and toggle:FindFirstChildOfClass("UIStroke")
+				for _, c in ipairs(h:GetChildren()) do
+					if c:IsA("Frame") and c.Name:sub(1, 7) ~= "AnxDeco" then
+						c.Visible = not pink
+					end
+				end
+				if pink then
+					h.BackgroundTransparency = 1
+					if stroke then
+						stroke.Enabled = false
+					end
+					local lx = toggle and 52 or 26
+					label.Text = "// " .. info.text
+					label.TextColor3 = glass.text
+					label.Position = UDim2.new(info.pos.X.Scale, lx, info.pos.Y.Scale, info.pos.Y.Offset)
+					label.Size = UDim2.new(1, -(lx + 10), info.size.Y.Scale, info.size.Y.Offset)
+					dia.Position = UDim2.new(0, lx - 14, 0.5, -3)
+					dia.BackgroundColor3 = glass.accent
+					dia.Visible = true
+					line.BackgroundColor3 = glass.accent2
+					line.BackgroundTransparency = 0.5
+					line.Visible = true
+					if toggle then
+						toggle.Position = UDim2.new(0, 4, 0.5, -11)
+						toggle.BackgroundTransparency = 1
+						if toggleStroke then
+							toggleStroke.Enabled = false
+						end
+					end
+				else
+					h.BackgroundTransparency = GLASS.row
+					if stroke then
+						stroke.Enabled = true
+					end
+					label.Text = info.text
+					label.Position = info.pos
+					label.Size = info.size
+					dia.Visible = false
+					line.Visible = false
+					if toggle then
+						toggle.Position = UDim2.new(0, 10, 0.5, -11)
+						toggle.BackgroundTransparency = 0.18
+						if toggleStroke then
+							toggleStroke.Enabled = true
+						end
+					end
+				end
+			end
+			local busy = false
+			function Config._anxRestyle()
+				if busy then
+					return
+				end
+				busy = true
+				local ok, err = pcall(function()
+					local pink = isPink()
+					glassify(frame5, GLASS.frame)
+					local first = tbl48[tbl45[1]]
+					glassify(first and first.btn and first.btn.Parent, GLASS.side)
+					local cw = frame:FindFirstChild("ClipWrapper")
+					glassify(cw and cw:FindFirstChild("TopBar"), GLASS.top)
+					for _, page in pairs(tbl47) do
+						for _, d in ipairs(page:GetDescendants()) do
+							if d.Name == "SectionHeader" and d:IsA("Frame") then
+								d:SetAttribute("AnxGlass", true)
+								restyleHeader(d, pink)
+							elseif panelLike(d) then
+								d:SetAttribute("AnxGlass", true)
+								d.BackgroundTransparency = isGroup(d) and GLASS.group or GLASS.row
+							end
+						end
+					end
+					for _, pack in pairs(tbl48) do
+						pack.activeBg.BackgroundColor3 = Config._tabActiveColor()
+					end
+					if Config._anxSwitches then
+						for _, paint in pairs(Config._anxSwitches) do
+							pcall(paint)
+						end
+					end
+					if Config._paintBgButtons then
+						pcall(Config._paintBgButtons)
+					end
+				end)
+				busy = false
+				if not ok then
+					warn("[Anx] restyle failed: " .. tostring(err))
+				end
+			end
+			local pendingRestyle = false
+			frame5.DescendantAdded:Connect(function(d)
+				if pendingRestyle or d.Name:sub(1, 7) == "AnxDeco" then
+					return
+				end
+				pendingRestyle = true
+				task.delay(0.25, function()
+					pendingRestyle = false
+					if Config._anxRestyle then
+						Config._anxRestyle()
+					end
+				end)
+			end)
+			Config._anxRestyle()
+			task.delay(1, function()
+				if Config._anxRestyle then
+					Config._anxRestyle()
+				end
+			end)
+		end
 		flag9 = false
 		pcall(fn66)
 		character, uiGradient2 = tbl47.Main, tbl47.Other
@@ -24609,12 +24607,7 @@ buildPage("Config", function()
 				end
 				wrap.Parent = page
 			end
-			for _, page in pairs(tbl47) do
-				local ok, err = pcall(splitPageIntoColumns, page)
-				if not ok then
-					warn("[Anx] two-column layout failed for " .. tostring(page.Name) .. ": " .. tostring(err))
-				end
-			end
+			-- single-column layout: pages are left as plain vertical lists (splitPageIntoColumns intentionally not called)
 		end)
 		do
 			local tbl53, tbl54 = { lagger = true }, { autoLeft = true, autoRight = true, aimbot = true, drop = true }
@@ -32278,7 +32271,7 @@ do
 			bgImg.Size = UDim2.fromScale(1, 1)
 			bgImg.BackgroundTransparency = 1
 			bgImg.BorderSizePixel = 0
-			bgImg.Image = (Config and Config._currentBackgroundAsset) or "https://files.catbox.moe/kzqjaj.jpg"
+			bgImg.Image = (Config and Config._currentBackgroundAsset) or "rbxassetid://83212839684412"
 			bgImg.ImageTransparency = 0.55
 			bgImg.ScaleType = Enum.ScaleType.Crop
 			bgImg.ZIndex = 0
@@ -32298,7 +32291,7 @@ do
 		bgImg.Size = UDim2.fromScale(1, 1)
 		bgImg.BackgroundTransparency = 1
 		bgImg.BorderSizePixel = 0
-		bgImg.Image = (Config and Config._currentBackgroundAsset) or "https://files.catbox.moe/kzqjaj.jpg"
+		bgImg.Image = (Config and Config._currentBackgroundAsset) or "rbxassetid://83212839684412"
 		bgImg.ImageTransparency = 0.78
 		bgImg.ScaleType = Enum.ScaleType.Crop
 		bgImg.ZIndex = 0
@@ -33067,7 +33060,7 @@ pcall(function()
 	function Config._toggleVeliroxGui()
 		Velirox.SetEnabled(not Velirox.IsRunning())
 	end
-	if Config.veliroxGuiEnabled == true then
+	if false then -- Velirox GUI row removed: never auto-start the rainbow mode
 		task.delay(2, function()
 			Velirox.Start()
 			if Config._veliroxSetVisual then
@@ -33232,7 +33225,7 @@ do
 		bgImg.Position = UDim2.fromScale(0, 0)
 		bgImg.BackgroundTransparency = 1
 		bgImg.BorderSizePixel = 0
-		bgImg.Image = (Config and Config._currentBackgroundAsset) or "https://files.catbox.moe/kzqjaj.jpg"
+		bgImg.Image = (Config and Config._currentBackgroundAsset) or "rbxassetid://83212839684412"
 		bgImg.ImageTransparency = 0.55
 		bgImg.ScaleType = Enum.ScaleType.Crop
 		bgImg.ZIndex = 0
@@ -35174,6 +35167,14 @@ Config._buildQuickGui = nil
 Config._themeUIReady = true
 if Config._applyVisualTheme then
 	pcall(Config._applyVisualTheme, n13)
+end
+if Config._anxRestyle then
+	task.defer(Config._anxRestyle)
+	task.delay(0.6, function()
+		if Config._anxRestyle then
+			Config._anxRestyle()
+		end
+	end)
 end
 
 -- the ENCRYPTED core cheat logic (LPH_ENCFUNC bytecode buffer). Neither
