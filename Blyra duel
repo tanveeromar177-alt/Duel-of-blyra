@@ -1,7 +1,7 @@
 if not game:IsLoaded() then
    game.Loaded:Wait()
 end
--- Mommy Hub | Mobile + PC (UNC / Synapse / Fluxus / Solara / Delta / Wave / etc.)
+-- Evade Hub | Mobile + PC (UNC / Synapse / Fluxus / Solara / Delta / Wave / etc.)
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
 local UIS = game:GetService("UserInputService")
@@ -214,7 +214,7 @@ end
 
 
 -- ============================================================
--- TP BAT (Exe Hub V1 / V2 / V3) — logic only, Mommy Hub UI
+-- TP BAT (Exe Hub V1 / V2 / V3) — logic only, Evade Hub UI
 -- ============================================================
 do
     local Players = game:GetService("Players")
@@ -1409,7 +1409,7 @@ local function K7ApplyCustomSky(mode)
 end
 
 -- ============================================================
--- GUI THEME SYSTEM – FORCED MOMMY HUB LIGHT PINK
+-- GUI THEME SYSTEM – FORCED EVADE HUB LIGHT PINK
 -- ============================================================
 currentGuiTheme = "Azure"
 
@@ -1436,17 +1436,17 @@ GUI_THEMES = {
         STEAL_BG=Color3.fromRGB(20,20,22), STEAL_FILL=Color3.fromRGB(220,220,230), STEAL_ACCENT=Color3.fromRGB(230,230,240),
         PARTICLE=Color3.fromRGB(210,210,220),
     },
-    -- Mommy Hub light pink (default)
+    -- Evade Hub light pink (default)
     ["Azure"] = {
-        -- Mommy Hub light pink theme (forced default)
-        BG=Color3.fromRGB(28, 22, 32), BG2=Color3.fromRGB(38, 28, 44), ROW_BG=Color3.fromRGB(55, 35, 48),
-        ROW_BORDER=Color3.fromRGB(120, 70, 100), WHITE=Color3.fromRGB(255, 255, 255), GRAY=Color3.fromRGB(190, 150, 175),
-        INP=Color3.fromRGB(48, 32, 44), ACCENT=Color3.fromRGB(255, 255, 255), ACCENT2=Color3.fromRGB(230, 110, 165),
-        ACCENT3=Color3.fromRGB(70, 42, 58), OFF=Color3.fromRGB(50, 32, 44), SECT=Color3.fromRGB(230, 120, 170),
-        MOB_ON=Color3.fromRGB(255, 255, 255), MOB_OFF=Color3.fromRGB(50, 32, 44), MOB_BORDER_OFF=Color3.fromRGB(100, 60, 85),
-        MOB_TEXT_OFF=Color3.fromRGB(200, 160, 185), MOB_TEXT_ON=Color3.fromRGB(40, 20, 35),
-        STEAL_BG=Color3.fromRGB(40, 28, 44), STEAL_FILL=Color3.fromRGB(255, 160, 200), STEAL_ACCENT=Color3.fromRGB(255, 175, 210),
-        PARTICLE=Color3.fromRGB(255, 180, 215),
+        -- Evade Hub black & silver (default)
+        BG=Color3.fromRGB(8,8,10), BG2=Color3.fromRGB(14,14,16), ROW_BG=Color3.fromRGB(10,10,12),
+        ROW_BORDER=Color3.fromRGB(150,152,160), WHITE=Color3.fromRGB(255,255,255), GRAY=Color3.fromRGB(170,172,180),
+        INP=Color3.fromRGB(14,14,16), ACCENT=Color3.fromRGB(200,203,210), ACCENT2=Color3.fromRGB(170,172,180),
+        ACCENT3=Color3.fromRGB(60,60,66), OFF=Color3.fromRGB(24,24,28), SECT=Color3.fromRGB(255,255,255),
+        MOB_ON=Color3.fromRGB(255,255,255), MOB_OFF=Color3.fromRGB(0,0,0), MOB_BORDER_OFF=Color3.fromRGB(0,0,0),
+        MOB_TEXT_OFF=Color3.fromRGB(255,255,255), MOB_TEXT_ON=Color3.fromRGB(0,0,0),
+        STEAL_BG=Color3.fromRGB(10,10,12), STEAL_FILL=Color3.fromRGB(200,203,210), STEAL_ACCENT=Color3.fromRGB(200,203,210),
+        PARTICLE=Color3.fromRGB(200,203,210),
     },
     ["Jade"] = {
         BG=Color3.fromRGB(8,12,10), BG2=Color3.fromRGB(12,18,14), ROW_BG=Color3.fromRGB(14,22,18),
@@ -2097,7 +2097,7 @@ local function _animStartSystem(char)
     end
 end
 
--- Public API matching Mommy Hub call sites
+-- Public API matching Evade Hub call sites
 function applyAnimPack(packName)
     if applyingAnim then return false end
     applyingAnim = true
@@ -2623,7 +2623,7 @@ end
 function AntiDie:start() self:toggle(true) end
 
 -- ============================================================
--- ANTI BAT (Batman Hub engine as V1) + Mommy Hub Aka V2
+-- ANTI BAT (Batman Hub engine as V1) + Evade Hub Aka V2
 -- ============================================================
 _G.AmbitiousAntiBatEnabled = _G.AmbitiousAntiBatEnabled == true
 do
@@ -2992,13 +2992,13 @@ do
         f.AnchorPoint = Vector2.new(0.5, 0)
         f.Position = UDim2.new(0.5, 0, 0, 58)
         f.Size = UDim2.fromOffset(158, 38)
-        f.BackgroundColor3 = Color3.fromRGB(48, 28, 42)
+        f.BackgroundColor3 = Color3.fromRGB(24,24,28)
         f.BackgroundTransparency = 0.8
         f.BorderSizePixel = 0
         f.ZIndex = 10051
         Instance.new("UICorner", f).CornerRadius = UDim.new(0, 12)
         local st = Instance.new("UIStroke", f)
-        st.Color = Color3.fromRGB(255, 175, 210)
+        st.Color = Color3.fromRGB(200,203,210)
         st.Thickness = 1.4
         st.Transparency = 0.08
         local title = Instance.new("TextLabel", f)
@@ -3008,7 +3008,7 @@ do
         title.Text = "WARNING E01"
         title.Font = Enum.Font.GothamBlack
         title.TextSize = 10
-        title.TextColor3 = Color3.fromRGB(255, 235, 245)
+        title.TextColor3 = Color3.fromRGB(235,235,240)
         title.ZIndex = 10052
         local sub = Instance.new("TextLabel", f)
         sub.Size = UDim2.new(1, 0, 0, 18)
@@ -3016,7 +3016,7 @@ do
         sub.BackgroundTransparency = 1
         sub.Font = Enum.Font.GothamBold
         sub.TextSize = 11
-        sub.TextColor3 = Color3.fromRGB(255, 160, 195)
+        sub.TextColor3 = Color3.fromRGB(200,203,210)
         sub.ZIndex = 10052
         local now = os.clock()
         timer = RunService.RenderStepped:Connect(function()
@@ -4019,7 +4019,7 @@ do
 
         local f = Instance.new("Frame", gui)
         f.Size = UDim2.fromScale(1, 1)
-        f.BackgroundColor3 = Color3.fromRGB(42, 30, 48)
+        f.BackgroundColor3 = Color3.fromRGB(24,24,28)
         f.BackgroundTransparency = 0.72
         f.BorderSizePixel = 0
         Instance.new("UICorner", f).CornerRadius = UDim.new(0, 8)
@@ -4209,9 +4209,9 @@ end)
 
 local function getSpeedThemeColors()
     local th=getTheme()
-    local accent=th and th.ACCENT or Color3.fromRGB(255,175,210)
-    local accent2=th and th.ACCENT2 or Color3.fromRGB(255,150,195)
-    local gray=th and th.GRAY or Color3.fromRGB(200,160,185)
+    local accent=th and th.ACCENT or Color3.fromRGB(200,203,210)
+    local accent2=th and th.ACCENT2 or Color3.fromRGB(200,203,210)
+    local gray=th and th.GRAY or Color3.fromRGB(170,172,180)
     return accent,accent2,gray
 end
 local function setupSpeedIndicator(char)
@@ -4223,21 +4223,20 @@ local function setupSpeedIndicator(char)
     speedLabel=nil
     local accent,accent2,gray=getSpeedThemeColors()
     local bb=Instance.new("BillboardGui")
-    bb.Name="K7SpeedBB";bb.Size=UDim2.new(0,130,0,48);bb.StudsOffset=Vector3.new(0,3.2,0)
+    bb.Name="K7SpeedBB";bb.Size=UDim2.new(0,200,0,58);bb.StudsOffset=Vector3.new(0,3.2,0)
     bb.AlwaysOnTop=true;bb.MaxDistance=80;bb.Parent=head
     local discordLabel=Instance.new("TextLabel",bb)
     discordLabel.Name="DiscordLbl";discordLabel.Size=UDim2.new(1,0,0.38,0)
-    discordLabel.BackgroundTransparency=1;discordLabel.Text=".gg/mommyhub"
-    discordLabel.TextColor3=gray;discordLabel.Font=Enum.Font.GothamBold
-    discordLabel.TextScaled=true;discordLabel.TextStrokeTransparency=0.4
+    discordLabel.BackgroundTransparency=1;discordLabel.Text="discord.gg/evade"
+    discordLabel.TextColor3=Color3.fromRGB(255,255,255);discordLabel.Font=Enum.Font.GothamBlack
+    discordLabel.TextScaled=true;discordLabel.TextStrokeTransparency=0;discordLabel.TextStrokeColor3=Color3.fromRGB(0,0,0)
     speedLabel=Instance.new("TextLabel",bb)
     speedLabel.Name="SpeedLbl";speedLabel.Size=UDim2.new(1,0,0.55,0)
     speedLabel.Position=UDim2.new(0,0,0.38,0);speedLabel.BackgroundTransparency=1
-    speedLabel.Text="0.0";speedLabel.TextColor3=accent
-    speedLabel.Font=Enum.Font.GothamBold;speedLabel.TextScaled=true
-    speedLabel.TextStrokeTransparency=0.35
-    local gr1=addShimmerToLabel(speedLabel,accent2,accent)
-    local gr2=addShimmerToLabel(discordLabel,gray,accent)
+    speedLabel.Text="0 speed";speedLabel.TextColor3=Color3.fromRGB(255,255,255)
+    speedLabel.Font=Enum.Font.GothamBlack;speedLabel.TextScaled=true
+    speedLabel.TextStrokeTransparency=0;speedLabel.TextStrokeColor3=Color3.fromRGB(0,0,0)
+    local gr1,gr2={},{}
     task.spawn(function()
         local t=0
         while bb and bb.Parent do
@@ -4421,7 +4420,7 @@ end
 if _speedConn then pcall(function() _speedConn:Disconnect() end) end
 _speedConn = RunService.RenderStepped:Connect(function()
     applyVelocitySpeed()
-    if speedLabel then speedLabel.Text = string.format("%.1f", _displaySpeed or 0) end
+    if speedLabel then speedLabel.Text = string.format("%d speed", math.floor((_displaySpeed or 0) + 0.5)) end
 end)
 
 LP.CharacterAdded:Connect(function(char)
@@ -5164,8 +5163,8 @@ do
         end)
         local th = (type(getTheme) == "function" and getTheme()) or {}
         local bg = th.BG or Color3.fromRGB(28, 22, 32)
-        local accent = th.ACCENT or Color3.fromRGB(255, 175, 210)
-        local accent2 = th.ACCENT2 or Color3.fromRGB(255, 150, 195)
+        local accent = th.ACCENT or Color3.fromRGB(200,203,210)
+        local accent2 = th.ACCENT2 or Color3.fromRGB(200,203,210)
         local white = th.WHITE or Color3.fromRGB(228, 240, 255)
         local f = Instance.new("Frame", sg)
         f.Size = UDim2.new(0, 200, 0, 36)
@@ -6176,11 +6175,11 @@ do
         C.predictionSphere.Anchored = true
         C.predictionSphere.CanCollide = false
         C.predictionSphere.Material = Enum.Material.Neon
-        C.predictionSphere.Color = Color3.fromRGB(255, 175, 210)
+        C.predictionSphere.Color = Color3.fromRGB(200,203,210)
         C.predictionSphere.Transparency = 0.4
 
         local light = Instance.new("PointLight")
-        light.Color = Color3.fromRGB(255, 175, 210)
+        light.Color = Color3.fromRGB(200,203,210)
         light.Range = 8
         light.Brightness = 2
         light.Parent = C.predictionSphere
@@ -6653,7 +6652,7 @@ local function _vaEnsureSphere()
     p.Name = "VisibleAimCircle"
     p.Shape = Enum.PartType.Ball
     p.Size = Vector3.new(2.2, 2.2, 2.2)
-    p.Color = Color3.fromRGB(255, 160, 200)
+    p.Color = Color3.fromRGB(200,203,210)
     p.Material = Enum.Material.Neon
     p.Transparency = 0.25
     p.Anchored = true
@@ -7051,7 +7050,7 @@ saveConfig=function()
                     if getgenv and type(getgenv()._K7SelectedBgId) == "string" then id = getgenv()._K7SelectedBgId end
                 end)
                 if (not id or id == "" or id == "0") and type(_G._K7SelectedBgId) == "string" then id = _G._K7SelectedBgId end
-                if not id or id == "" or id == "0" then id = "93021165730639" end
+                if not id or id == "" or id == "0" then id = "137289168329238" end
                 return id
             end)(),
             bgOpacity = (function()
@@ -7128,16 +7127,14 @@ refreshSpeedModeLabel=function()
     if laggerModePillRef and laggerModePillRef.pill and laggerModePillRef.dot then
         local pill=laggerModePillRef.pill;local dot=laggerModePillRef.dot;local on=laggerModeEnabled
         local th=(type(getTheme)=="function" and getTheme()) or {}
-        local PINK2=th.ACCENT or Color3.fromRGB(255,175,210);local OFF=th.OFF or Color3.fromRGB(42,32,48);local GRAY=th.GRAY or Color3.fromRGB(200,160,185);local W=th.WHITE or Color3.fromRGB(255,235,245)
-        TweenService:Create(pill,TweenInfo.new(0.16,Enum.EasingStyle.Quad),{BackgroundColor3=on and W or OFF}):Play()
-        TweenService:Create(dot,TweenInfo.new(0.16,Enum.EasingStyle.Back),{Position=on and UDim2.new(1,-17,0.5,-7) or UDim2.new(0,3,0.5,-7),BackgroundColor3=on and PINK2 or GRAY}):Play()
+        local PINK2=th.ACCENT or Color3.fromRGB(200,203,210);local OFF=th.OFF or Color3.fromRGB(24,24,28);local GRAY=th.GRAY or Color3.fromRGB(170,172,180);local W=th.WHITE or Color3.fromRGB(235,235,240)
+        if _G.__EvadePillApply then _G.__EvadePillApply(pill,dot,on) end
     end
     if carryModePillRef and carryModePillRef.pill and carryModePillRef.dot then
         local pill=carryModePillRef.pill;local dot=carryModePillRef.dot;local on=carrySpeedActive
         local th=(type(getTheme)=="function" and getTheme()) or {}
-        local PINK2=th.ACCENT or Color3.fromRGB(255,175,210);local OFF=th.OFF or Color3.fromRGB(42,32,48);local GRAY=th.GRAY or Color3.fromRGB(200,160,185);local W=th.WHITE or Color3.fromRGB(255,235,245)
-        TweenService:Create(pill,TweenInfo.new(0.16,Enum.EasingStyle.Quad),{BackgroundColor3=on and W or OFF}):Play()
-        TweenService:Create(dot,TweenInfo.new(0.16,Enum.EasingStyle.Back),{Position=on and UDim2.new(1,-17,0.5,-7) or UDim2.new(0,3,0.5,-7),BackgroundColor3=on and PINK2 or GRAY}):Play()
+        local PINK2=th.ACCENT or Color3.fromRGB(200,203,210);local OFF=th.OFF or Color3.fromRGB(24,24,28);local GRAY=th.GRAY or Color3.fromRGB(170,172,180);local W=th.WHITE or Color3.fromRGB(235,235,240)
+        if _G.__EvadePillApply then _G.__EvadePillApply(pill,dot,on) end
     end
 end
 toggleCarryMode=function()
@@ -7609,7 +7606,7 @@ local function updateK7Tags()
                     lbl.Size = UDim2.new(1, 0, 1, 0)
                     lbl.BackgroundTransparency = 1
                     lbl.Text = "USING VISIBLE"
-                    lbl.TextColor3 = Color3.fromRGB(255, 175, 210)
+                    lbl.TextColor3 = Color3.fromRGB(200,203,210)
                     lbl.Font = Enum.Font.GothamBlack
                     lbl.TextSize = 18
                     lbl.TextStrokeTransparency = 0.15
@@ -7673,7 +7670,7 @@ do
 
     local function _espAccent()
         local th = (type(getTheme) == "function" and getTheme()) or nil
-        return (th and th.ACCENT) or Color3.fromRGB(255, 175, 210)
+        return (th and th.ACCENT) or Color3.fromRGB(200,203,210)
     end
     local function isInsideAllowedArea(pos)
         if not pos then return false end
@@ -8071,7 +8068,7 @@ do
         marker.Name = "K7LastPositionMarker"
         marker.Shape = Enum.PartType.Ball
         marker.Size = Vector3.new(3, 3, 3)
-        marker.Color = Color3.fromRGB(255, 175, 210)
+        marker.Color = Color3.fromRGB(200,203,210)
         marker.Material = Enum.Material.Neon
         marker.Anchored = true
         marker.CanCollide = false
@@ -8084,7 +8081,7 @@ do
         sphere.Name = "AlwaysOnTopSphere"
         sphere.Adornee = marker
         sphere.Radius = 1.55
-        sphere.Color3 = Color3.fromRGB(255, 175, 210)
+        sphere.Color3 = Color3.fromRGB(200,203,210)
         sphere.Transparency = 0.05
         sphere.AlwaysOnTop = true
         sphere.Visible = true
@@ -8094,7 +8091,7 @@ do
         local hl = Instance.new("Highlight")
         hl.Name = "LastPositionHighlight"
         hl.Adornee = marker
-        hl.FillColor = Color3.fromRGB(255, 175, 210)
+        hl.FillColor = Color3.fromRGB(200,203,210)
         hl.FillTransparency = 0.15
         hl.OutlineColor = Color3.fromRGB(120, 220, 255)
         hl.OutlineTransparency = 0
@@ -8570,7 +8567,7 @@ pcall(function()
 end)
 _GACC = _GACC or {}
 _GACC.autoCarryWatch = _GACC.autoCarryWatch or function() end
-_GACC.accent = _GACC.accent or Color3.fromRGB(255, 175, 210)
+_GACC.accent = _GACC.accent or Color3.fromRGB(200,203,210)
 
 Steal = {
     AutoStealEnabled = false,
@@ -9242,12 +9239,12 @@ local function createStealBar()
     end)
     local th = (type(getTheme) == "function" and getTheme()) or {}
     local COL_BG     = th.STEAL_BG or th.BG or Color3.fromRGB(28, 22, 32)
-    local COL_BG2    = th.BG2 or Color3.fromRGB(38, 28, 44)
-    local COL_ACCENT = th.STEAL_ACCENT or th.ACCENT or Color3.fromRGB(255, 175, 210)
-    local COL_FILL   = th.STEAL_FILL or th.ACCENT or Color3.fromRGB(255, 175, 210)
-    local COL_WHITE  = th.WHITE or Color3.fromRGB(255, 235, 245)
-    local COL_GRAY   = th.GRAY or Color3.fromRGB(200, 160, 185)
-    local COL_TRACK  = th.OFF or Color3.fromRGB(42, 32, 48)
+    local COL_BG2    = th.BG2 or Color3.fromRGB(24,24,28)
+    local COL_ACCENT = th.STEAL_ACCENT or th.ACCENT or Color3.fromRGB(200,203,210)
+    local COL_FILL   = th.STEAL_FILL or th.ACCENT or Color3.fromRGB(200,203,210)
+    local COL_WHITE  = th.WHITE or Color3.fromRGB(235,235,240)
+    local COL_GRAY   = th.GRAY or Color3.fromRGB(170,172,180)
+    local COL_TRACK  = th.OFF or Color3.fromRGB(24,24,28)
     local COL_BORDER = th.ROW_BORDER or COL_ACCENT
     local stealGui = Instance.new("ScreenGui")
     stealGui.Name = "K7InfoBar"
@@ -9304,7 +9301,7 @@ local function createStealBar()
     progressRadLbl.Size = UDim2.new(1, -54, 1, 0)
     progressRadLbl.Position = UDim2.new(0, 10, 0, 0)
     progressRadLbl.BackgroundTransparency = 1
-    progressRadLbl.Text = "Mommy Hub  •  Ping: 0ms  •  FPS: 0"
+    progressRadLbl.Text = "Evade Hub  •  Ping: 0ms  •  FPS: 0"
     progressRadLbl.TextColor3 = COL_WHITE
     progressRadLbl.Font = Enum.Font.GothamBold
     progressRadLbl.TextSize = 9
@@ -9397,7 +9394,7 @@ local function createStealBar()
             if fpsElapsed > 0 then fps = math.floor(fpsCounter / fpsElapsed + 0.5) end
             local ping = (type(getPingMs)=="function" and getPingMs()) or getPingMsLocal()
             if progressRadLbl and progressRadLbl.Parent then
-                progressRadLbl.Text = string.format("Mommy Hub  •  %dms  •  %dfps", ping, fps)
+                progressRadLbl.Text = string.format("Evade Hub  •  %dms  •  %dfps", ping, fps)
             end
             fpsCounter = 0; fpsElapsed = 0
             task.wait(0.5)
@@ -9448,7 +9445,7 @@ local function createStealBar()
         if (not id or id == "" or id == "0") and type(_G._K7SelectedBgId) == "string" and _G._K7SelectedBgId ~= "" and _G._K7SelectedBgId ~= "0" then
             id = _G._K7SelectedBgId
         end
-        if not id or id == "" or id == "0" then id = "93021165730639" end
+        if not id or id == "" or id == "0" then id = "137289168329238" end
         local op = 0.95
         pcall(function()
             if getgenv and type(getgenv()._K7BgOpacity) == "number" then op = getgenv()._K7BgOpacity end
@@ -9543,13 +9540,13 @@ local function buildMobileButtons()
     parentGui(mobGui)
     mobGuiRef=mobGui
     local th = getTheme()
-    local PINK_ON      = th.MOB_ON
-    local BTN_BG_OFF   = th.MOB_OFF
+    local PINK_ON      = Color3.fromRGB(255,255,255)
+    local BTN_BG_OFF   = Color3.fromRGB(0,0,0)
     local PANEL_BG     = th.BG
-    local BORDER_OFF   = th.MOB_BORDER_OFF
-    local BORDER_ON    = th.MOB_ON
-    local TEXT_OFF     = th.MOB_TEXT_OFF
-    local TEXT_ON      = th.MOB_TEXT_ON
+    local BORDER_OFF   = Color3.fromRGB(0,0,0)
+    local BORDER_ON    = Color3.fromRGB(255,255,255)
+    local TEXT_OFF     = Color3.fromRGB(255,255,255)
+    local TEXT_ON      = Color3.fromRGB(0,0,0)
     local STROKE_W     = 1
     local panel
     if not perButtonDragEnabled then
@@ -9607,13 +9604,13 @@ local function buildMobileButtons()
             frame.Position = UDim2.new(0,xo,0,yo)
         end
         frame.BackgroundColor3=BTN_BG_OFF
-        frame.BackgroundTransparency=0.05
+        frame.BackgroundTransparency=0
         frame.BorderSizePixel=0;frame.Active=true;frame.ZIndex=102
         frame:SetAttribute("BtnKey",def.key)
         local uic=Instance.new("UICorner",frame)
         uic.CornerRadius=circleButtonsEnabled and UDim.new(1,0) or UDim.new(0,math.max(8,CORNER_R))
         local fstroke=Instance.new("UIStroke",frame)
-        fstroke.Color=BORDER_OFF;fstroke.Thickness=1;fstroke.Transparency=0.35
+        fstroke.Color=BORDER_OFF;fstroke.Thickness=0;fstroke.Transparency=1;fstroke.Enabled=false
         local btn=Instance.new("TextButton",frame)
         btn.Size=UDim2.new(1,0,1,0);btn.BackgroundTransparency=1
         btn.Text=def.label
@@ -9628,19 +9625,19 @@ local function buildMobileButtons()
             isOn=v
             if v then
                 frame:SetAttribute("BtnIsOn",true)
-                TweenService:Create(frame,TweenInfo.new(0.12,Enum.EasingStyle.Quad),{BackgroundColor3=Color3.fromRGB(240,246,255)}):Play()
-                TweenService:Create(fstroke,TweenInfo.new(0.12),{Color=PINK_ON,Thickness=STROKE_W+1}):Play()
-                TweenService:Create(btn,TweenInfo.new(0.12),{TextColor3=Color3.fromRGB(28,22,32)}):Play()
+                TweenService:Create(frame,TweenInfo.new(0.12,Enum.EasingStyle.Quad),{BackgroundColor3=PINK_ON}):Play()
+                TweenService:Create(fstroke,TweenInfo.new(0.12),{Color=PINK_ON,Thickness=0}):Play()
+                TweenService:Create(btn,TweenInfo.new(0.12),{TextColor3=TEXT_ON}):Play()
             else
                 frame:SetAttribute("BtnIsOn",false)
                 TweenService:Create(frame,TweenInfo.new(0.12,Enum.EasingStyle.Quad),{BackgroundColor3=BTN_BG_OFF}):Play()
-                TweenService:Create(fstroke,TweenInfo.new(0.12),{Color=BORDER_OFF,Thickness=STROKE_W}):Play()
+                TweenService:Create(fstroke,TweenInfo.new(0.12),{Color=BORDER_OFF,Thickness=0}):Play()
                 TweenService:Create(btn,TweenInfo.new(0.12),{TextColor3=TEXT_OFF}):Play()
             end
         end
         mobBtnRefs[def.key]=setOn
         local function flash()
-            TweenService:Create(frame,TweenInfo.new(0.06),{BackgroundColor3=Color3.fromRGB(240,240,240)}):Play()
+            TweenService:Create(frame,TweenInfo.new(0.06),{BackgroundColor3=Color3.fromRGB(70,70,70)}):Play()
             task.delay(0.18,function() TweenService:Create(frame,TweenInfo.new(0.1),{BackgroundColor3=BTN_BG_OFF}):Play() end)
         end
         local dragStart2,dragStartPos2,dragMoved,dragDown=nil,nil,false,false
@@ -9854,9 +9851,9 @@ local function buildGui()
     end
     _G._K7ApplyMainUiScale = applyMainUiScale
 
-    local FORCED_BG_ID = "93021165730639"
+    local FORCED_BG_ID = "137289168329238"
     local function resolveBgImage()
-        return "" -- background image removed
+        return "rbxassetid://" .. FORCED_BG_ID
     end
     local customBg = Instance.new("ImageLabel")
     customBg.Name = "CustomBg"
@@ -9874,6 +9871,27 @@ local function buildGui()
     customBg.Parent = mainFrame
     Instance.new("UICorner", customBg).CornerRadius = UDim.new(0, 12)
 
+    do
+        local WHITE_TXT = Color3.fromRGB(255,255,255)
+        local function evadeStyle(d)
+            if not (d:IsA("TextLabel") or d:IsA("TextButton") or d:IsA("TextBox")) then return end
+            local par = d.Parent
+            if par and par.Name == "TabBar" then return end
+            task.defer(function()
+                pcall(function()
+                    d.TextColor3 = WHITE_TXT
+                    if d:IsA("TextBox") then
+                        local ph = string.lower(d.PlaceholderText or "")
+                        if not ph:find("search") then
+                            d.BackgroundColor3 = Color3.fromRGB(0,0,0)
+                        end
+                    end
+                end)
+            end)
+        end
+        for _, d in ipairs(mainFrame:GetDescendants()) do evadeStyle(d) end
+        mainFrame.DescendantAdded:Connect(evadeStyle)
+    end
     local selectedBgId = FORCED_BG_ID
     local bgOpacity = 1
     pcall(function()
@@ -9885,22 +9903,10 @@ local function buildGui()
         _G._K7BgOpacity = 1
     end)
     mainFrame.BackgroundTransparency = 0.8
-    -- Background image fully removed (no re-apply loop)
-    task.spawn(function()
-        for _, delaySec in ipairs({0.1, 0.35, 0.8, 1.6}) do
-            task.wait(delaySec)
-            pcall(function()
-                if customBg and customBg.Parent then
-                    customBg.Image = ""
-                    customBg.ImageTransparency = 1
-                    customBg.Visible = false
-                end
-                mainFrame.BackgroundTransparency = 0.8
-                if headerRef then headerRef.BackgroundTransparency = 0.8 end
-                if headerFixRef then headerFixRef.BackgroundTransparency = 0.8 end
-                if tabBarRef then tabBarRef.BackgroundTransparency = 0.8 end
-            end)
-        end
+    pcall(function()
+        customBg.Image = resolveBgImage()
+        customBg.ImageTransparency = 0
+        customBg.Visible = true
     end)
     local headerRef, headerFixRef, tabBarRef, miniBtnRef = nil, nil, nil, nil
     local function ensureBgImage(parent, cornerR)
@@ -9930,24 +9936,24 @@ local function buildGui()
         img.Visible = false
     end
     local function applyCustomBg(id, op)
-        -- Background image disabled — solid Mommy Hub pink UI
-        selectedBgId = ""
+        -- Background image: fixed Evade Hub background
+        selectedBgId = FORCED_BG_ID
         bgOpacity = 1
-        local hasBg = false
-        local rowT = 0.8
+        local hasBg = true
+        local rowT = 0.35
         local chromeT = 0.8
         local frameT = 0.8
         pcall(function()
             if getgenv then
-                getgenv()._K7SelectedBgId = ""
+                getgenv()._K7SelectedBgId = FORCED_BG_ID
                 getgenv()._K7BgOpacity = 1
             end
-            _G._K7SelectedBgId = ""
+            _G._K7SelectedBgId = FORCED_BG_ID
             _G._K7BgOpacity = 1
         end)
-        customBg.Image = ""
-        customBg.ImageTransparency = 1
-        customBg.Visible = false
+        customBg.Image = resolveBgImage()
+        customBg.ImageTransparency = 0
+        customBg.Visible = true
         customBg.ZIndex = 1
         mainFrame.BackgroundTransparency = frameT
         if headerRef then headerRef.BackgroundTransparency = chromeT end
@@ -10040,7 +10046,7 @@ local function buildGui()
         end))
     end
     pcall(function() applyCustomBg(selectedBgId, bgOpacity) end)
-    local headerH = 40
+    local headerH = 54
     local header=Instance.new("Frame",mainFrame)
     header.Name = "Header"
     header.Size=UDim2.new(1,0,0,headerH)
@@ -10058,69 +10064,20 @@ local function buildGui()
             applyCustomBg(selectedBgId, bgOpacity)
         end
     end)
-    local accentTick=Instance.new("Frame",header)
-    accentTick.Size=UDim2.new(0,3,0,16);accentTick.Position=UDim2.new(0,10,0.5,-8)
-    accentTick.BackgroundColor3=PINK;accentTick.BorderSizePixel=0;accentTick.ZIndex=8
-    Instance.new("UICorner",accentTick).CornerRadius=UDim.new(1,0)
-    local hDivider=Instance.new("Frame",mainFrame)
-    hDivider.Size=UDim2.new(1,-20,0,1);hDivider.Position=UDim2.new(0,10,0,headerH)
-    hDivider.BackgroundColor3=Color3.fromRGB(180,120,160);hDivider.BackgroundTransparency=0.35;hDivider.BorderSizePixel=0;hDivider.ZIndex=7
     dragHandle(header)
-    local titleLbl=Instance.new("TextLabel",header)
-    titleLbl.Size=UDim2.new(1,-120,0,18);titleLbl.Position=UDim2.new(0,18,0,4)
-    titleLbl.BackgroundTransparency=1;titleLbl.Text="Mommy Hub"
-    titleLbl.TextColor3=WHITE;titleLbl.Font=Enum.Font.GothamMedium
-    titleLbl.TextSize=13;titleLbl.TextXAlignment=Enum.TextXAlignment.Left;titleLbl.ZIndex=8
-    local discSmall=Instance.new("TextLabel",header)
-    discSmall.Size=UDim2.new(0,120,0,12);discSmall.Position=UDim2.new(0,18,0,22)
-    discSmall.BackgroundTransparency=1;discSmall.Text="Made By Hurtland Haitan"
-    discSmall.TextColor3=Color3.fromRGB(200,160,185);discSmall.Font=Enum.Font.Gotham
-    discSmall.TextSize=9;discSmall.TextXAlignment=Enum.TextXAlignment.Left;discSmall.ZIndex=8
-    local pingFpsLbl=Instance.new("TextLabel",header)
-    pingFpsLbl.Size=UDim2.new(0,88,0,12);pingFpsLbl.Position=UDim2.new(1,-122,0,14)
-    pingFpsLbl.BackgroundTransparency=1;pingFpsLbl.Text="-- ms  ·  -- fps"
-    pingFpsLbl.TextColor3=Color3.fromRGB(200,150,180);pingFpsLbl.Font=Enum.Font.Code
-    pingFpsLbl.TextSize=9;pingFpsLbl.TextXAlignment=Enum.TextXAlignment.Right;pingFpsLbl.ZIndex=8
-    task.spawn(function()
-        local frames=0;local t0=tick()
-        while pingFpsLbl and pingFpsLbl.Parent do
-            frames=frames+1;local now=tick()
-            if now-t0>=0.5 then
-                local fps=math.floor(frames/(now-t0)+0.5)
-                local ms = (type(getPingMs)=="function" and getPingMs()) or 0
-                if ms <= 0 then
-                    pcall(function()
-                        local Stats = game:GetService("Stats")
-                        local network = Stats:FindFirstChild("Network") or Stats.Network
-                        local serverStats = network and (network:FindFirstChild("ServerStatsItem") or network.ServerStatsItem)
-                        local item = serverStats and (serverStats:FindFirstChild("Data Ping") or serverStats["Data Ping"])
-                        if item then
-                            local v = nil
-                            pcall(function() v = item:GetValue() end)
-                            if type(v) == "number" then ms = math.floor(v + 0.5)
-                            elseif type(v) == "string" then
-                                local num = tonumber((tostring(v):match("[%d%.]+")) or "")
-                                if num then ms = math.floor(num + 0.5) end
-                            end
-                        end
-                    end)
-                end
-                if ms <= 0 then
-                    pcall(function()
-                        local p = LP:GetNetworkPing()
-                        if type(p) == "number" and p > 0 then ms = math.floor((p * 1000) + 0.5) end
-                    end)
-                end
-                pingFpsLbl.Text = (ms > 0 and ms or "--") .. " ms  ·  " .. fps .. " fps"
-                frames=0;t0=now
-            end
-            task.wait()
-        end
-    end)
+    local headerLogo=Instance.new("ImageLabel",header)
+    headerLogo.Name="HeaderLogo"
+    headerLogo.AnchorPoint=Vector2.new(0.5,0.5)
+    headerLogo.Position=UDim2.new(0.5,0,0.5,0)
+    headerLogo.Size=UDim2.new(0,230,0,headerH-4)
+    headerLogo.BackgroundTransparency=1;headerLogo.BorderSizePixel=0
+    headerLogo.Image="rbxassetid://129528945810356"
+    headerLogo.ScaleType=Enum.ScaleType.Fit
+    headerLogo.ZIndex=8
     local closeBtn=Instance.new("TextButton",header)
     closeBtn.Size=UDim2.new(0,22,0,22);closeBtn.Position=UDim2.new(1,-30,0.5,-11)
-    closeBtn.BackgroundColor3=Color3.fromRGB(70,42,62);closeBtn.BorderSizePixel=0
-    closeBtn.Text="–";closeBtn.TextColor3=Color3.fromRGB(255,180,210)
+    closeBtn.BackgroundColor3=Color3.fromRGB(0,0,0);closeBtn.BackgroundTransparency=1;closeBtn.BorderSizePixel=0
+    closeBtn.Text="–";closeBtn.TextColor3=Color3.fromRGB(200,203,210)
     closeBtn.Font=Enum.Font.GothamMedium;closeBtn.TextSize=14;closeBtn.ZIndex=10
     Instance.new("UICorner",closeBtn).CornerRadius=UDim.new(0,6)
     local miniBtn=Instance.new("TextButton",gui)
@@ -10129,12 +10086,12 @@ local function buildGui()
     miniBtn.Position=UDim2.new(0,16,0.5,-14)
     miniBtn.BackgroundTransparency=1
     miniBtn.BorderSizePixel=0
-    miniBtn.Text="MOMMY HUB"
-    miniBtn.TextColor3=Color3.fromRGB(255,175,210)
+    miniBtn.Text="EVADE HUB"
+    miniBtn.TextColor3=Color3.fromRGB(200,203,210)
     miniBtn.Font=Enum.Font.GothamBlack
     miniBtn.TextSize=13
     miniBtn.TextStrokeTransparency=0.4
-    miniBtn.TextStrokeColor3=Color3.fromRGB(40,20,36)
+    miniBtn.TextStrokeColor3=Color3.fromRGB(0,0,0)
     miniBtn.AutoButtonColor=false
     miniBtn.ZIndex=20
     miniBtn.Visible=false
@@ -10155,7 +10112,7 @@ local function buildGui()
     local MiniLabel=Instance.new("TextLabel",miniBtn)
     MiniLabel.Name="MiniLabel"
     MiniLabel.Visible=false
-    MiniLabel.Text="MOMMY HUB"
+    MiniLabel.Text="EVADE HUB"
 
     pcall(function() if type(k7ApplyMiniLogo)=="function" then end end)
     pcall(function() if type(applyCustomBg)=="function" then applyCustomBg(selectedBgId, bgOpacity) end end)
@@ -10206,7 +10163,7 @@ local function buildGui()
     local tabBarDivider = Instance.new("Frame", mainFrame)
     tabBarDivider.Size = UDim2.new(1, -20, 0, 1)
     tabBarDivider.Position = UDim2.new(0, 10, 0, headerH + TAB_H)
-    tabBarDivider.BackgroundColor3 = Color3.fromRGB(180,120,160)
+    tabBarDivider.BackgroundColor3 = Color3.fromRGB(150,152,160)
     tabBarDivider.BackgroundTransparency = 0.4
     tabBarDivider.BorderSizePixel = 0
     tabBarDivider.ZIndex = 10
@@ -10261,7 +10218,7 @@ local function buildGui()
         end
         for n, btn in pairs(tabButtons) do
             local active = (n == name)
-            btn.TextColor3 = active and WHITE or Color3.fromRGB(130,155,195)
+            btn.TextColor3 = active and Color3.fromRGB(255,255,255) or Color3.fromRGB(190,193,200)
             btn.BackgroundTransparency = 1
             local underline = btn:FindFirstChild("Underline")
             if underline then
@@ -10279,7 +10236,7 @@ local function buildGui()
         btn.BackgroundTransparency = 1
         btn.BorderSizePixel = 0
         btn.Text = name
-        btn.TextColor3 = Color3.fromRGB(130,155,195)
+        btn.TextColor3 = Color3.fromRGB(190,193,200)
         btn.Font = Enum.Font.GothamMedium
         btn.TextSize = 11
         btn.AutoButtonColor = false
@@ -10549,12 +10506,9 @@ local function buildGui()
         row.Size=UDim2.new(1,0,0,14);row.BackgroundTransparency=1;row.LayoutOrder=#parent:GetChildren()
         local l=Instance.new("TextLabel",row)
         l.Size=UDim2.new(1,0,1,0);l.BackgroundTransparency=1
-        l.Text=txt;l.TextColor3=Color3.fromRGB(255,175,210)
+        l.Text=txt;l.TextColor3=Color3.fromRGB(255,255,255)
         l.Font=Enum.Font.GothamMedium;l.TextSize=10
         l.TextXAlignment=Enum.TextXAlignment.Left;l.ZIndex=9
-        local line=Instance.new("Frame",row)
-        line.Size=UDim2.new(1,-(#txt*6+12),0,1);line.Position=UDim2.new(0,#txt*6+10,0.5,0)
-        line.BackgroundColor3=Color3.fromRGB(200,130,170);line.BackgroundTransparency=0.35;line.BorderSizePixel=0;line.ZIndex=9
         local sp2=Instance.new("Frame",parent)
         sp2.Size=UDim2.new(1,0,0,3);sp2.BackgroundTransparency=1;sp2.LayoutOrder=#parent:GetChildren()
     end
@@ -10562,18 +10516,16 @@ local function buildGui()
     local function mkRow(parent, h)
         local f=Instance.new("Frame",parent)
         f.Size=UDim2.new(1,0,0,h or 34)
-        f.BackgroundColor3=Color3.fromRGB(16,22,36);f.BorderSizePixel=0;f.ZIndex=8
+        f.BackgroundColor3=Color3.fromRGB(0,0,0);f.BorderSizePixel=0;f.ZIndex=8
         f.LayoutOrder=#parent:GetChildren()
         f:SetAttribute("BgAware", true)
         if selectedBgId ~= "" and selectedBgId ~= "0" then
-            f.BackgroundTransparency = 0.75
+            f.BackgroundTransparency = 0.35
         else
             f.BackgroundTransparency = 0.15
         end
         table.insert(bgAwareFrames, f)
-        local stroke=Instance.new("UIStroke",f)
-        stroke.Color=Color3.fromRGB(200,130,170);stroke.Thickness=1;stroke.Transparency=0.65
-        Instance.new("UICorner",f).CornerRadius=UDim.new(0,6)
+        Instance.new("UICorner",f).CornerRadius=UDim.new(0,10)
         local spacer=Instance.new("Frame",parent)
         spacer.Size=UDim2.new(1,0,0,3);spacer.BackgroundTransparency=1
         spacer.LayoutOrder=#parent:GetChildren()+1
@@ -10583,39 +10535,49 @@ local function buildGui()
         local l=Instance.new("TextLabel",row)
         l.Size=UDim2.new(0.58,0,1,0);l.Position=UDim2.new(0,11,0,0)
         l.BackgroundTransparency=1;l.Text=txt
-        l.TextColor3=Color3.fromRGB(255,235,245);l.Font=Enum.Font.Gotham
+        l.TextColor3=Color3.fromRGB(235,235,240);l.Font=Enum.Font.Gotham
         l.TextSize=12;l.TextXAlignment=Enum.TextXAlignment.Left;l.ZIndex=9
         return l
     end
+    local PILL_ON  = Color3.fromRGB(205,205,210)
+    local PILL_OFF = Color3.fromRGB(0,0,0)
+    local KNOB_ON  = Color3.fromRGB(10,10,12)
+    local KNOB_OFF = Color3.fromRGB(245,245,248)
     local function mkPill(row)
         local pill=Instance.new("Frame",row)
-        pill.Size=UDim2.new(0,36,0,18);pill.Position=UDim2.new(1,-46,0.5,-9)
-        pill.BackgroundColor3=OFF;pill.BorderSizePixel=0;pill.ZIndex=9
+        pill.Size=UDim2.new(0,44,0,24);pill.Position=UDim2.new(1,-54,0.5,-12)
+        pill.BackgroundColor3=PILL_OFF;pill.BackgroundTransparency=0.25;pill.BorderSizePixel=0;pill.ZIndex=9
         Instance.new("UICorner",pill).CornerRadius=UDim.new(1,0)
         local pStroke=Instance.new("UIStroke",pill)
-        pStroke.Name="PillStroke";pStroke.Color=ROW_BORDER;pStroke.Thickness=1;pStroke.Transparency=0.55
+        pStroke.Name="PillStroke";pStroke.Thickness=0;pStroke.Transparency=1;pStroke.Enabled=false
         local dot=Instance.new("Frame",pill)
-        dot.Size=UDim2.new(0,12,0,12);dot.Position=UDim2.new(0,3,0.5,-6)
-        dot.BackgroundColor3=GRAY;dot.BorderSizePixel=0;dot.ZIndex=10
+        dot.Size=UDim2.new(0,18,0,18);dot.Position=UDim2.new(0,3,0.5,-9)
+        dot.BackgroundColor3=KNOB_OFF;dot.BorderSizePixel=0;dot.ZIndex=10
         Instance.new("UICorner",dot).CornerRadius=UDim.new(1,0)
         return pill,dot
     end
     local function animPill(pill, dot, on)
-        TweenService:Create(pill,TweenInfo.new(0.14,Enum.EasingStyle.Quad),{BackgroundColor3=on and WHITE or OFF}):Play()
-        TweenService:Create(dot,TweenInfo.new(0.14,Enum.EasingStyle.Quad),{
-            Position=on and UDim2.new(1,-15,0.5,-6) or UDim2.new(0,3,0.5,-6),
-            BackgroundColor3=on and PINK or GRAY
+        if not (pill and pill.Parent and dot) then return end
+        local w,h=pill.Size.X.Offset,pill.Size.Y.Offset
+        local d=h-6
+        local info=TweenInfo.new(0.14,Enum.EasingStyle.Quad)
+        TweenService:Create(pill,info,{BackgroundColor3=on and PILL_ON or PILL_OFF,BackgroundTransparency=on and 0 or 0.25}):Play()
+        dot.Size=UDim2.new(0,d,0,d)
+        TweenService:Create(dot,info,{
+            Position=on and UDim2.new(0,w-d-3,0.5,-d/2) or UDim2.new(0,3,0.5,-d/2),
+            BackgroundColor3=on and KNOB_ON or KNOB_OFF
         }):Play()
         local ps=pill:FindFirstChild("PillStroke")
-        if ps then TweenService:Create(ps,TweenInfo.new(0.14),{Transparency=on and 0.35 or 0.55, Color=on and PINK or ROW_BORDER}):Play() end
+        if ps then ps.Enabled=false end
     end
+    _G.__EvadePillApply=animPill
     local function mkToggle(parent, txt, cb)
         local row=mkRow(parent,34);mkLabel(row,txt)
         local pill,dot=mkPill(row)
         local on=false
         local function sv(state) on=state; animPill(pill,dot,state) end
         local clk=Instance.new("TextButton",pill)
-        clk.Size=UDim2.new(1,0,1,0)
+        clk.Size=UDim2.new(1,24,1,16);clk.Position=UDim2.new(0,-12,0,-8)
         clk.BackgroundTransparency=1
         clk.Text=""
         clk.ZIndex=11
@@ -10640,7 +10602,8 @@ local function buildGui()
         local on = false
         local function sv(state) on = state; animPill(pill, dot, state) end
         local clk = Instance.new("TextButton", pill)
-        clk.Size = UDim2.new(1, 0, 1, 0)
+        clk.Size = UDim2.new(1, 24, 1, 16)
+        clk.Position = UDim2.new(0, -12, 0, -8)
         clk.BackgroundTransparency = 1
         clk.Text = ""
         clk.ZIndex = 12
@@ -10762,6 +10725,9 @@ local function buildGui()
             }):Play()
         end)
 
+        arrow.Visible = false
+        valueLbl.Visible = false
+        drop.Visible = false
         return sv
     end
     local function mkBoxRow(parent, txt, default, cb)
@@ -10769,11 +10735,11 @@ local function buildGui()
         local tb=Instance.new("TextBox",row)
         tb.Size=UDim2.new(0,54,0,20);tb.Position=UDim2.new(1,-62,0.5,-10)
         tb.BackgroundColor3=Color3.fromRGB(10,15,26);tb.BorderSizePixel=0
-        tb.Text=tostring(default);tb.TextColor3=Color3.fromRGB(255,235,245)
+        tb.Text=tostring(default);tb.TextColor3=Color3.fromRGB(235,235,240)
         tb.Font=Enum.Font.Code;tb.TextSize=11
         tb.ClearTextOnFocus=false;tb.ZIndex=9
         Instance.new("UICorner",tb).CornerRadius=UDim.new(0,5)
-        local tbs=Instance.new("UIStroke",tb);tbs.Color=Color3.fromRGB(200,130,170);tbs.Thickness=1;tbs.Transparency=0.5
+        local tbs=Instance.new("UIStroke",tb);tbs.Color=Color3.fromRGB(150,152,160);tbs.Thickness=1;tbs.Transparency=0.5
         tb.FocusLost:Connect(function()
             if cb then local n=tonumber(tb.Text);if n then cb(n) else tb.Text=tostring(default) end end
         end)
@@ -10856,7 +10822,6 @@ local function buildGui()
 
     -- Speed tab
     local pg=tabPages["Speed"]
-    mkSectionLbl(pg,"Speed Cycle")
     do
         local options = {"V1", "V2"}
         local selected = (speedCycleMode == "V2") and "V2" or "V1"
@@ -10864,6 +10829,7 @@ local function buildGui()
 
         local row = mkRow(pg, 34)
         mkLabel(row, "Cycle Mode")
+        row.Visible = false
 
         local valueLbl = Instance.new("TextLabel", row)
         valueLbl.Size = UDim2.new(0, 78, 0, 22)
@@ -10895,6 +10861,7 @@ local function buildGui()
         arrowStroke.Transparency = 0.35
 
         local drop = Instance.new("Frame", pg)
+        drop.Visible = false
         drop.Size = UDim2.new(1, 0, 0, 0)
         drop.BackgroundTransparency = 1
         drop.BorderSizePixel = 0
@@ -11006,10 +10973,12 @@ local function buildGui()
         switchDot.BorderSizePixel = 0
         switchDot.ZIndex = 10
         Instance.new("UICorner", switchDot).CornerRadius = UDim.new(1, 0)
+        animPill(switchPill, switchDot, false)
         local function setAutoSwitchVisual(state) animPill(switchPill, switchDot, state) end
         setAutoSwitchVisual(autoSwitchSpeedEnabled == true)
         local switchClick = Instance.new("TextButton", switchPill)
-        switchClick.Size = UDim2.new(1, 0, 1, 0)
+        switchClick.Size = UDim2.new(1, 24, 1, 16)
+        switchClick.Position = UDim2.new(0, -12, 0, -8)
         switchClick.BackgroundTransparency = 1
         switchClick.Text = ""
         switchClick.ZIndex = 11
@@ -11231,6 +11200,7 @@ local function buildGui()
         local dot=Instance.new("Frame",pill);dot.Size=UDim2.new(0,14,0,14);dot.Position=UDim2.new(0,3,0.5,-7)
         dot.BackgroundColor3=GRAY;dot.BorderSizePixel=0;dot.ZIndex=10
         Instance.new("UICorner",dot).CornerRadius=UDim.new(1,0)
+        animPill(pill,dot,false)
         local on=false
         local function sv(s) on=s;animPill(pill,dot,s) end
         setInstaGrab=sv
@@ -11248,7 +11218,7 @@ local function buildGui()
             saveConfig()
         end
         local clk=Instance.new("TextButton",pill)
-        clk.Size=UDim2.new(1,0,1,0);clk.BackgroundTransparency=1;clk.Text="";clk.ZIndex=11
+        clk.Size=UDim2.new(1,24,1,16);clk.Position=UDim2.new(0,-12,0,-8);clk.BackgroundTransparency=1;clk.Text="";clk.ZIndex=11
         clk.Activated:Connect(toggleSteal)
     end
 
@@ -11683,7 +11653,7 @@ local function buildGui()
         packHdr.Size = UDim2.new(1, -4, 0, 14)
         packHdr.BackgroundTransparency = 1
         packHdr.Text = "PACK LIBRARY"
-        packHdr.TextColor3 = Color3.fromRGB(230, 170, 200)
+        packHdr.TextColor3 = Color3.fromRGB(200,203,210)
         packHdr.Font = Enum.Font.GothamBold
         packHdr.TextSize = 10
         packHdr.TextXAlignment = Enum.TextXAlignment.Left
@@ -11730,7 +11700,7 @@ local function buildGui()
         curLbl.Text = "CURRENT PACK"
         curLbl.Font = Enum.Font.GothamBold
         curLbl.TextSize = 8
-        curLbl.TextColor3 = Color3.fromRGB(230, 170, 200)
+        curLbl.TextColor3 = Color3.fromRGB(200,203,210)
         curLbl.TextXAlignment = Enum.TextXAlignment.Left
         curLbl.ZIndex = 203
 
@@ -11765,7 +11735,7 @@ local function buildGui()
         findLbl.Text = "FIND"
         findLbl.Font = Enum.Font.GothamBold
         findLbl.TextSize = 9
-        findLbl.TextColor3 = Color3.fromRGB(230, 170, 200)
+        findLbl.TextColor3 = Color3.fromRGB(200,203,210)
         findLbl.ZIndex = 203
 
         local animSearch = Instance.new("TextBox", animSearchWrap)
@@ -11775,7 +11745,7 @@ local function buildGui()
         animSearch.BorderSizePixel = 0
         animSearch.ClearTextOnFocus = false
         animSearch.PlaceholderText = "Search animation packs..."
-        animSearch.PlaceholderColor3 = Color3.fromRGB(200, 160, 185)
+        animSearch.PlaceholderColor3 = Color3.fromRGB(170,172,180)
         animSearch.Text = ""
         animSearch.TextColor3 = WHITE
         animSearch.TextXAlignment = Enum.TextXAlignment.Left
@@ -11884,7 +11854,7 @@ local function buildGui()
         customHdr.Size = UDim2.new(1, -4, 0, 14)
         customHdr.BackgroundTransparency = 1
         customHdr.Text = "CUSTOM IDS (select CUSTOM pack)"
-        customHdr.TextColor3 = Color3.fromRGB(230, 170, 200)
+        customHdr.TextColor3 = Color3.fromRGB(200,203,210)
         customHdr.Font = Enum.Font.GothamBold
         customHdr.TextSize = 10
         customHdr.TextXAlignment = Enum.TextXAlignment.Left
@@ -11941,7 +11911,7 @@ local function buildGui()
         packHdr.Size = UDim2.new(1, -4, 0, 14)
         packHdr.BackgroundTransparency = 1
         packHdr.Text = "SKY LIBRARY"
-        packHdr.TextColor3 = Color3.fromRGB(230, 170, 200)
+        packHdr.TextColor3 = Color3.fromRGB(200,203,210)
         packHdr.Font = Enum.Font.GothamBold
         packHdr.TextSize = 10
         packHdr.TextXAlignment = Enum.TextXAlignment.Left
@@ -11968,7 +11938,7 @@ local function buildGui()
         curLbl.Text = "CURRENT THEME"
         curLbl.Font = Enum.Font.GothamBold
         curLbl.TextSize = 8
-        curLbl.TextColor3 = Color3.fromRGB(230, 170, 200)
+        curLbl.TextColor3 = Color3.fromRGB(200,203,210)
         curLbl.TextXAlignment = Enum.TextXAlignment.Left
         curLbl.ZIndex = 203
 
@@ -11990,7 +11960,7 @@ local function buildGui()
         skySearch.PlaceholderText = "Search themes..."
         skySearch.Text = ""
         skySearch.TextColor3 = WHITE
-        skySearch.PlaceholderColor3 = Color3.fromRGB(200, 160, 185)
+        skySearch.PlaceholderColor3 = Color3.fromRGB(170,172,180)
         skySearch.Font = Enum.Font.Gotham
         skySearch.TextSize = 12
         skySearch.ClearTextOnFocus = false
@@ -12174,7 +12144,7 @@ local function buildGui()
             st.Transparency = 0.05
         end
     end
-    selectedBgId = "93021165730639"
+    selectedBgId = FORCED_BG_ID
     bgOpacity = 1
     pcall(function() applyCustomBg(selectedBgId, bgOpacity) end)
     pcall(function()
@@ -12308,7 +12278,7 @@ local function buildGui()
         packHdr.Size = UDim2.new(1, -4, 0, 14)
         packHdr.BackgroundTransparency = 1
         packHdr.Text = "SONG LIBRARY"
-        packHdr.TextColor3 = Color3.fromRGB(230, 170, 200)
+        packHdr.TextColor3 = Color3.fromRGB(200,203,210)
         packHdr.Font = Enum.Font.GothamBold
         packHdr.TextSize = 10
         packHdr.TextXAlignment = Enum.TextXAlignment.Left
@@ -12339,7 +12309,7 @@ local function buildGui()
         curLbl.Text = "CURRENT SONG"
         curLbl.Font = Enum.Font.GothamBold
         curLbl.TextSize = 8
-        curLbl.TextColor3 = Color3.fromRGB(230, 170, 200)
+        curLbl.TextColor3 = Color3.fromRGB(200,203,210)
         curLbl.TextXAlignment = Enum.TextXAlignment.Left
         curLbl.ZIndex = 203
 
@@ -12374,7 +12344,7 @@ local function buildGui()
         findLbl.Text = "FIND"
         findLbl.Font = Enum.Font.GothamBold
         findLbl.TextSize = 9
-        findLbl.TextColor3 = Color3.fromRGB(230, 170, 200)
+        findLbl.TextColor3 = Color3.fromRGB(200,203,210)
         findLbl.ZIndex = 203
 
         local songSearch = Instance.new("TextBox", searchWrap)
@@ -12384,7 +12354,7 @@ local function buildGui()
         songSearch.BorderSizePixel = 0
         songSearch.ClearTextOnFocus = false
         songSearch.PlaceholderText = "Search songs..."
-        songSearch.PlaceholderColor3 = Color3.fromRGB(200, 160, 185)
+        songSearch.PlaceholderColor3 = Color3.fromRGB(170,172,180)
         songSearch.Text = ""
         songSearch.TextColor3 = WHITE
         songSearch.TextXAlignment = Enum.TextXAlignment.Left
@@ -13000,13 +12970,13 @@ local function loadConfigKeys()
         end
     end
     do
-        -- Background image disabled (solid Mommy Hub pink UI)
+        -- Background image: fixed Evade Hub background
         pcall(function()
             if getgenv then
-                getgenv()._K7SelectedBgId = ""
+                getgenv()._K7SelectedBgId = "137289168329238"
                 getgenv()._K7BgOpacity = 1
             end
-            _G._K7SelectedBgId = ""
+            _G._K7SelectedBgId = "137289168329238"
             _G._K7BgOpacity = 1
         end)
     end
@@ -13077,7 +13047,7 @@ local _okInit, _errInit = pcall(function()
     K7ApplyCustomSky(currentSkyTheme)
 end)
 if not _okInit then
-    warn("[Mommy Hub] init failed:", tostring(_errInit))
+    warn("[Evade Hub] init failed:", tostring(_errInit))
     pcall(function()
         if getgenv then getgenv()._K7DuelsRunning = false end
     end)
