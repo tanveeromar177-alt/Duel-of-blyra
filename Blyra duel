@@ -780,7 +780,7 @@ end
 
 local _k7MiniLogoAsset = nil
 
-local _K7_BG_FILE = "k7_visible_hub_bg.jpg"
+local _K7_BG_FILE = "evadeduels.jpg"
 local _k7BgAsset = nil
 local _K7_BG_B64 = table.concat({
     "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQk",
@@ -1304,7 +1304,7 @@ end
 
 local function k7GetMiniLogoAsset()
     if _k7MiniLogoAsset then return _k7MiniLogoAsset end
-    local path = "k7_visible_mini_logo.jpg"
+    local path = "evadehub.jpg"
     pcall(function()
         if writefile then writefile(path, k7B64Decode(_K7_MINI_LOGO_B64)) end
     end)
@@ -2391,7 +2391,7 @@ uiScale=0.80
 DROP_ASCEND_DURATION=0.2
 DROP_ASCEND_SPEED=150
 
-MOB_POS_FILE="k7duels_btnpos.json"
+MOB_POS_FILE="Evadeduels_btnpos.json"
 forceDefaultBtnPos=false
 activeMobDrag=nil
 local function loadBtnPositions()
@@ -2405,7 +2405,7 @@ local function loadBtnPositions()
     end)
     if not data or next(data)==nil then
         pcall(function()
-            local raw=readfile("k7duels.json")
+            local raw=readfile("Evadeduels.json")
             if raw then
                 local cfg=HS:JSONDecode(raw)
                 if type(cfg)=="table" and type(cfg.btnPositions)=="table" and next(cfg.btnPositions)~=nil then
@@ -2429,12 +2429,12 @@ local function saveBtnPositions()
     if writefile then
         pcall(function() writefile(MOB_POS_FILE,HS:JSONEncode(out)) end)
     end
-    if writefile and isfile and isfile("k7duels.json") then
+    if writefile and isfile and isfile("Evadeduels.json") then
         pcall(function()
-            local cfg=HS:JSONDecode(readfile("k7duels.json"))
+            local cfg=HS:JSONDecode(readfile("Evadeduels.json"))
             if type(cfg)=="table" then
                 cfg.btnPositions=out
-                writefile("k7duels.json",HS:JSONEncode(cfg))
+                writefile("Evadeduels.json",HS:JSONEncode(cfg))
             end
         end)
     end
@@ -3564,8 +3564,8 @@ local KEEP_MUSIC_NAMES = {
 }
 local previewLoading = false
 local previewSound = nil
-local previewCacheFile = "K7MusicPreview_cache"
-local keepMusicCacheFile = "K7KeepMusic_cache"
+local previewCacheFile = "evade_cache"
+local keepMusicCacheFile = "evade_cache"
 
 local function stopKeepMusic()
     keepMusicEnabled = false
@@ -4195,7 +4195,7 @@ local function setupSpeedIndicator(char)
     speedLabel.Name="SpeedLbl";speedLabel.Size=UDim2.new(1,0,0.55,0)
     speedLabel.Position=UDim2.new(0,0,0.38,0);speedLabel.BackgroundTransparency=1
     speedLabel.Text="0 speed";speedLabel.TextColor3=Color3.fromRGB(255,255,255)
-    speedLabel.Font=Enum.Font.GothamBlack;speedLabel.TextScaled=true
+    speedLabel.Font=discordLabel.Font;speedLabel.TextScaled=true
     speedLabel.TextStrokeTransparency=0;speedLabel.TextStrokeColor3=Color3.fromRGB(0,0,0)
     local gr1,gr2={},{}
     task.spawn(function()
@@ -4421,7 +4421,7 @@ do
         label.Size = UDim2.new(1, 0, height, 0)
         label.BackgroundTransparency = 1
         label.BorderSizePixel = 0
-        label.Font = Enum.Font.FredokaOne
+        label.Font = Enum.Font.GothamBlack
         label.TextScaled = false
         label.TextSize = textSize
         label.TextColor3 = HL_WHITE
@@ -4448,7 +4448,7 @@ do
         gui.Parent = head
 
         local link = oppMakeText(gui, "HeadLabelLink", 16, 0, 0.55)
-        link.Text = "discord.gg/akatsukihub"
+        link.Text = "evade"
         oppMakeText(gui, "HeadLabelSpeed", 12, 0.55, 0.45)
         oppGuis[plr] = gui
         return gui
@@ -5270,7 +5270,7 @@ function GetBatAimbotSpeed()
     return math.clamp(tonumber(v) or (lagger and 40 or 58), 1, 500)
 end
 
-;(function()
+xpcall(function()
     local VX7Aim = {
         connection = nil,
         attachmentName = "VX7AimbotMoveAttachment",
@@ -5498,7 +5498,7 @@ end
         if hum then hum.AutoRotate = true end
         clearMover()
     end
-end)()
+end, function(e) warn("[Evade Hub] Bat aimbot init failed: " .. tostring(e)) end)
 
 queueAutoBatStart = function()
     if antiKickEnabled and brainrotDetected then return end
@@ -5619,8 +5619,8 @@ saveConfig=function()
         applyFixedSettings(cfg)
         local encoded = HS:JSONEncode(cfg)
         local wrote = false
-        pcall(function() writefile("k7duels.json", encoded); wrote = true end)
-        pcall(function() writefile("K7DuelsConfig.json", encoded) end)
+        pcall(function() writefile("Evadeduels.json", encoded); wrote = true end)
+        pcall(function() writefile("EvadeDuelsConfig.json", encoded) end)
         pcall(function()
             if getgenv then
                 getgenv()._K7DuelsCfg = cfg
@@ -5694,6 +5694,12 @@ refreshSpeedModeLabel=function()
         local th=(type(getTheme)=="function" and getTheme()) or {}
         local PINK2=th.ACCENT or Color3.fromRGB(200,203,210);local OFF=th.OFF or Color3.fromRGB(24,24,28);local GRAY=th.GRAY or Color3.fromRGB(170,172,180);local W=th.WHITE or Color3.fromRGB(235,235,240)
         if _G.__EvadePillApply then _G.__EvadePillApply(pill,dot,on) end
+    end
+    -- keep every mobile speed button in sync with the real state (Auto Left/Right change carry speed too)
+    if mobBtnRefs then
+        if mobBtnRefs.carrySpeed then pcall(mobBtnRefs.carrySpeed, carrySpeedActive == true) end
+        if mobBtnRefs.lagger then pcall(mobBtnRefs.lagger, laggerModeEnabled == true) end
+        if mobBtnRefs.laggerCarry then pcall(mobBtnRefs.laggerCarry, laggerCarryActive == true or (laggerModeEnabled == true and carrySpeedActive == true)) end
     end
 end
 toggleCarryMode=function()
@@ -8109,13 +8115,17 @@ local function buildMobileButtons()
                 if autoLeftEnabled and def.key~="autoLeft" then autoLeftEnabled=false;stopAutoLeft();if autoLeftSetVisual then autoLeftSetVisual(false) end;if mobBtnRefs.autoLeft then mobBtnRefs.autoLeft(false) end end
                 if autoRightEnabled and def.key~="autoRight" then autoRightEnabled=false;stopAutoRight();if autoRightSetVisual then autoRightSetVisual(false) end;if mobBtnRefs.autoRight then mobBtnRefs.autoRight(false) end end
                 if autoBatEnabled and def.key~="autoBat" then stopBatAimbot();if autoBatSetVisual then autoBatSetVisual(false) end;if mobBtnRefs.autoBat then mobBtnRefs.autoBat(false) end end
-                if def.key=="autoLeft" then autoLeftEnabled=true;if safeModeTryStart and not safeModeTryStart() then return end;startAutoLeft();if autoLeftSetVisual then autoLeftSetVisual(true) end;setOn(true)
-                elseif def.key=="autoRight" then autoRightEnabled=true;if safeModeTryStart and not safeModeTryStart() then return end;startAutoRight();if autoRightSetVisual then autoRightSetVisual(true) end;setOn(true)
-                elseif def.key=="autoBat" then queueAutoBatStart();if autoBatSetVisual then autoBatSetVisual(true) end;setOn(true)
+                if def.key=="autoLeft" then startAutoLeft();local on=autoLeftEnabled==true;if autoLeftSetVisual then autoLeftSetVisual(on) end;setOn(on)
+                elseif def.key=="autoRight" then startAutoRight();local on=autoRightEnabled==true;if autoRightSetVisual then autoRightSetVisual(on) end;setOn(on)
+                elseif def.key=="autoBat" then queueAutoBatStart();local on=autoBatEnabled==true;if autoBatSetVisual then autoBatSetVisual(on) end;setOn(on)
                 end
                 return
             end
-            if def.key=="laggerCarry" then toggleLaggerCarryMode();setOn(laggerCarryActive);if mobBtnRefs.lagger then mobBtnRefs.lagger(laggerModeEnabled) end;saveConfig();return end
+            -- Carry / Lagger / Lagger Carry: same functions the keybinds use. They refresh the
+            -- speed label, ALL three mobile buttons and save the config themselves.
+            if def.key=="carrySpeed" then if toggleCarryMode then toggleCarryMode() end;return end
+            if def.key=="lagger" then if toggleLaggerMode then toggleLaggerMode() end;return end
+            if def.key=="laggerCarry" then if toggleLaggerCarryMode then toggleLaggerCarryMode() end;return end
         end)
     end
     if mobBtnRefs.autoLeft then mobBtnRefs.autoLeft(autoLeftEnabled) end
@@ -8123,7 +8133,7 @@ local function buildMobileButtons()
     if mobBtnRefs.autoBat then mobBtnRefs.autoBat(autoBatEnabled) end
     if mobBtnRefs.carrySpeed then mobBtnRefs.carrySpeed(carrySpeedActive) end
     if mobBtnRefs.lagger then mobBtnRefs.lagger(laggerModeEnabled) end
-    if mobBtnRefs.laggerCarry then mobBtnRefs.laggerCarry(laggerCarryActive) end
+    if mobBtnRefs.laggerCarry then mobBtnRefs.laggerCarry(laggerCarryActive or (laggerModeEnabled and carrySpeedActive)) end
 end
 
 -- ============================================================
@@ -8222,7 +8232,7 @@ end
 -- Deviations from VX7 are marked with "DEVIATION".
 -- ============================================================
 VX7SkyAnim = { ui = {} }
-;(function()
+xpcall(function()
     local v45 = Lighting
     local TAG = "VX7SkyAnimTag"
     local function tagged(inst)
@@ -9120,7 +9130,7 @@ end
 
     ---------------------------------------------------------- PUBLIC API
     VX7SkyAnim.sky, VX7SkyAnim.anim = Sky, Anim
-    VX7SkyAnim.SKY_MODES, VX7SkyAnim.VX7_ANIM_MODES = SKY_MODES, VX7_ANIM_MODES
+    VX7SkyAnim.SKY_MODES, VX7SkyAnim.ANIM_MODES = SKY_MODES, VX7_ANIM_MODES
 
     function VX7SkyAnim.loadCfg(cfg)
         if type(cfg) ~= "table" then return end
@@ -9144,7 +9154,7 @@ end
         if wasAnim or unwalkOn or animOriginals then task.spawn(Anim.refresh) end
         if VX7SkyAnim.ui.sync then pcall(VX7SkyAnim.ui.sync) end
     end
-end)()
+end, function(e) warn("[Evade Hub] Sky/Anim engine failed: " .. tostring(e)) end)
 
 local function buildGui()
     clearPersistentConns()
@@ -10589,7 +10599,7 @@ local function buildGui()
     end
 
     -- Sky & Anim Pack (VX7 Sky Changer + Animation Changer)
-    ;(function()
+    xpcall(function()
         local VX = VX7SkyAnim
         mkSectionLbl(pg, "Sky & Anim Pack")
 
@@ -10633,6 +10643,10 @@ local function buildGui()
             nameLbl.TextTruncate = Enum.TextTruncate.AtEnd
             nameLbl.ZIndex = 10
 
+            if type(items) ~= "table" or #items == 0 then
+                nameLbl.Text = "N/A"
+                return function() end
+            end
             local idx = 1
             local function syncIdx()
                 local cur = getMode()
@@ -10678,7 +10692,7 @@ local function buildGui()
             syncSkyMode()
         end
         VX.ui.sync()
-    end)()
+    end, function(e) warn("[Evade Hub] Sky & Anim Pack UI failed: " .. tostring(e)) end)
 
     -- Settings tab
     pg=tabPages["Settings"]
@@ -10806,10 +10820,10 @@ local function buildGui()
         resetPosBtn.Activated:Connect(function()
             pcall(function() if writefile then writefile(MOB_POS_FILE,"{}") end end)
             pcall(function()
-                local raw=readfile("k7duels.json")
+                local raw=readfile("Evadeduels.json")
                 if raw and writefile then
                     local cfg=HS:JSONDecode(raw)
-                    if type(cfg)=="table" then cfg.btnPositions={}; writefile("k7duels.json",HS:JSONEncode(cfg)) end
+                    if type(cfg)=="table" then cfg.btnPositions={}; writefile("Evadeduels.json",HS:JSONEncode(cfg)) end
                 end
             end)
             forceDefaultBtnPos=true
@@ -10923,9 +10937,9 @@ local function loadConfigKeys()
     local diskCfg = nil
     do
         local raw = nil
-        pcall(function() if isfile and isfile("k7duels.json") then raw = readfile("k7duels.json") end end)
-        if not raw then pcall(function() if isfile and isfile("K7DuelsConfig.json") then raw = readfile("K7DuelsConfig.json") end end) end
-        if not raw then pcall(function() raw = readfile("k7duels.json") end) end
+        pcall(function() if isfile and isfile("Evadeduels.json") then raw = readfile("Evadeduels.json") end end)
+        if not raw then pcall(function() if isfile and isfile("EvadeDuelsConfig.json") then raw = readfile("EvadeDuelsConfig.json") end end) end
+        if not raw then pcall(function() raw = readfile("Evadeduels.json") end) end
         if raw then
             local ok, decoded = pcall(function() return HS:JSONDecode(raw) end)
             if ok and type(decoded)=="table" then diskCfg = decoded end
